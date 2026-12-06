@@ -820,10 +820,9 @@ class JellyfinApiHelper {
   Future<List<BaseItemDto>?> getInstantMix(BaseItemDto parentItem, {int? limit}) async {
     assert(_verifyCallable());
     if (BaseItemDtoType.fromItem(parentItem) == BaseItemDtoType.track) {
-      final resonanceMix = await _getResonanceMix(
-        parentItem.id,
-        limit ?? FinampSettingsHelper.finampSettings.trackShuffleItemCount,
-      );
+      // A Mix started by hand is 50 songs, like the web player; Keep playing
+      // tops it up when it runs low.
+      final resonanceMix = await _getResonanceMix(parentItem.id, limit ?? resonanceMixLength);
       if (resonanceMix != null && resonanceMix.isNotEmpty) return resonanceMix;
     }
     var response = await jellyfinApi.getInstantMix(
@@ -836,6 +835,9 @@ class JellyfinApiHelper {
   }
 
   bool _toldAboutMissingPlugin = false;
+
+  /// Songs in a Mix started from a song's menu.
+  static const resonanceMixLength = 50;
 
   Future<List<BaseItemDto>?> _getResonanceMix(BaseItemId seedId, int limit) async {
     if (!GetIt.instance.isRegistered<ResonanceGateway>()) return null;
