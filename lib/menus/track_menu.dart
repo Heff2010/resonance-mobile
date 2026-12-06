@@ -4,6 +4,7 @@ import 'package:resonance/components/PlayerScreen/queue_list.dart';
 import 'package:resonance/components/PlayerScreen/sleep_timer_cancel_dialog.dart';
 import 'package:resonance/components/themed_bottom_sheet.dart';
 import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/menus/components/menuEntries/drift_menu_entry.dart';
 import 'package:resonance/menus/components/menuEntries/adaptive_download_lock_delete_menu_entry.dart';
 import 'package:resonance/menus/components/menuEntries/add_to_playlist_menu_entry.dart';
 import 'package:resonance/menus/components/menuEntries/clear_queue_menu_entry.dart';
@@ -251,6 +252,7 @@ class _TrackMenuState extends ConsumerState<TrackMenu> with TickerProviderStateM
         onRemove: widget.queueItem == null ? widget.onRemoveFromList : null,
       ),
       InstantMixMenuEntry(baseItem: widget.item),
+      DriftMenuEntry(baseItem: widget.item),
       StartRadioMenuEntry(baseItem: widget.item),
       AdaptiveDownloadLockDeleteMenuEntry(baseItem: widget.item),
       ToggleFavoriteMenuEntry(baseItem: widget.item),

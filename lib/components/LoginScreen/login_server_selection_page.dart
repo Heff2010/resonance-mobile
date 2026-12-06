@@ -8,6 +8,7 @@ import 'package:resonance/services/client_certificate_installer.dart';
 import 'package:resonance/services/finamp_settings_helper.dart';
 import 'package:resonance/services/jellyfin_api_helper.dart';
 import 'package:resonance/services/server_client_discovery_service.dart';
+import 'package:resonance/services/discovery_response_parser.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
@@ -75,6 +76,12 @@ class LoginServerSelectionPageState extends ConsumerState<LoginServerSelectionPa
         return;
       }
       _loginServerSelectionPageLogger.fine("Server info from ${response.address}: ${serverInfo?.toJson()}");
+      if (serverInfo != null && isEmbyServer(serverInfo)) {
+        _loginServerSelectionPageLogger.info(
+          "Skipping '${response.name}' at ${response.address}: it's an Emby server (${serverInfo.productName}), not Jellyfin",
+        );
+        return;
+      }
       if (serverInfo != null && mounted) {
         if (serverInfo.serverName == null) {
           serverInfo.serverName = response.name;

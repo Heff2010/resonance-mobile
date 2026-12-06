@@ -484,9 +484,9 @@ class FinampSettingsAdapter extends TypeAdapter<FinampSettings> {
       ..autoExpandPlayerScreen = fields[125] == null
           ? false
           : fields[125] as bool
-      ..radioEnabled = fields[140] == null ? false : fields[140] as bool
+      ..radioEnabled = fields[140] == null ? true : fields[140] as bool
       ..radioMode = fields[141] == null
-          ? RadioMode.similar
+          ? RadioMode.continuous
           : fields[141] as RadioMode
       ..playerQueueLimit = (fields[166] as num?)?.toInt();
   }

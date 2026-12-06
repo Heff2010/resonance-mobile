@@ -15,10 +15,7 @@ final playlistItem = BaseItemDto(
   type: 'Playlist',
 );
 
-final playlistStub = DownloadStub.fromItem(
-  type: DownloadItemType.collection,
-  item: playlistItem,
-);
+final playlistStub = DownloadStub.fromItem(type: DownloadItemType.collection, item: playlistItem);
 
 class FixtureDownloadsService extends Fake implements DownloadsService {
   final calls = <Invocation>[];
@@ -102,9 +99,7 @@ void main() {
       sortConfig: SortAndFilterConfiguration.defaultSort,
     );
 
-    final items = await container.read(
-      loadHomeSectionItemsProvider(request: request, startIndex: 0, limit: 10).future,
-    );
+    final items = await container.read(loadHomeSectionItemsProvider(request: request, startIndex: 0, limit: 10).future);
     expect(items?.map((item) => item.name), ['My Offline Playlist']);
     expect(downloads.calls.single.namedArguments[#viewFilter], isNull);
     expect(downloads.calls.single.namedArguments[#childViewFilter], isNull);

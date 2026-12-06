@@ -702,7 +702,7 @@
         "description": "Popup menu item title for adding an item to the end of the play queue."
     },
     "addSomeToQueue": "Add some to Queue",
-    "instantMix": "Instant Mix",
+    "instantMix": "Start a Mix",
     "goToAlbum": "Go to Album",
     "goToArtist": "Go to Artist",
     "goToGenre": "Go to Genre",
@@ -713,7 +713,7 @@
         "description": "Snackbar message that shows when the user successfully adds items to a playlist."
     },
     "removedFromPlaylist": "Removed from playlist.",
-    "startingInstantMix": "Starting instant mix.",
+    "startingInstantMix": "Starting a Mix.",
     "anErrorHasOccured": "An error has occured.",
     "responseError": "{error} Status code {statusCode}.",
     "@responseError": {
@@ -743,7 +743,7 @@
     },
     "removeFromMix": "Remove From Mix",
     "addToMix": "Add To Mix",
-    "startRadio": "Start Radio",
+    "startRadio": "Keep playing from here",
     "@startRadio": {
         "description": "Menu label for starting a radio from a playlist, album, etc."
     },
@@ -901,11 +901,11 @@
     "@tracksFormerNextUp": {
         "description": "Title for the queue source for tracks that were once added to the queue via the \"Next Up\" feature, but have since been played"
     },
-    "radio": "Radio",
+    "radio": "Keep playing",
     "@radio": {
         "description": "Title for the queue source when the user is playing a track added via radio"
     },
-    "radioForItem": "{radioSource} - Radio",
+    "radioForItem": "{radioSource} - Keep playing",
     "@radioForItem": {
         "description": "Suffix added to a queue source when playing a radio track. Example: \"Never Gonna Give You Up - Radio\"",
         "placeholders": {
@@ -919,7 +919,7 @@
     "@savedQueue": {
         "description": "Title for the queue source for tracks were previously in the queue before an app restart and have been reloaded"
     },
-    "playingFromType": "Playing From {source, select, album{Album} playlist{Playlist} trackMix{Track Mix} artistMix{Artist Mix} albumMix{Album Mix} genreMix{Genre Mix} favorites{Favorites} allTracks{All Tracks} filteredList{Tracks} genre{Genre} artist{Artist} track{Track} nextUpAlbum{Album in Next Up} nextUpPlaylist{Playlist in Next Up} nextUpArtist{Artist in Next Up} nextUpGenre{Genre in Next Up} remoteClient{a Remote Client} radio{Radio} homeScreenSection{} collection{Collection} collectionMix{Collection Mix} other{}}",
+    "playingFromType": "Playing From {source, select, album{Album} playlist{Playlist} trackMix{Track Mix} artistMix{Artist Mix} albumMix{Album Mix} genreMix{Genre Mix} favorites{Favorites} allTracks{All Tracks} filteredList{Tracks} genre{Genre} artist{Artist} track{Track} nextUpAlbum{Album in Next Up} nextUpPlaylist{Playlist in Next Up} nextUpArtist{Artist in Next Up} nextUpGenre{Genre in Next Up} remoteClient{a Remote Client} radio{Keep playing} homeScreenSection{} collection{Collection} collectionMix{Collection Mix} other{}}",
     "@playingFromType": {
         "description": "Prefix shown before the type of the main queue source at the top of the player screen. Example: \"Playing From Album\"",
         "placeholders": {
@@ -1359,11 +1359,11 @@
     "swipeLeftToRightActionSubtitle": "Action triggered when swiping a track in the list from left to right.",
     "swipeRightToLeftAction": "Swipe to Left Action",
     "swipeRightToLeftActionSubtitle": "Action triggered when swiping a track in the list from right to left.",
-    "startInstantMixForIndividualTracksSwitchTitle": "Start Instant Mixes for Individual Tracks",
+    "startInstantMixForIndividualTracksSwitchTitle": "Start a Mix from single songs",
     "@startInstantMixForIndividualTracksSwitchTitle": {
         "description": "Title for the switch that toggles if tapping a track on the tracks tab will start an instant mix of that track instead of playing tracks in order."
     },
-    "startInstantMixForIndividualTracksSwitchSubtitle": "When enabled, tapping a track on the tracks tab will start an instant mix of that track instead of playing tracks in order.",
+    "startInstantMixForIndividualTracksSwitchSubtitle": "When on, tapping a song on the Songs tab starts a Mix from it instead of playing the list in order.",
     "downloadItem": "Download",
     "@downloadItem": {
         "description": "Option to download item in long-press menu."
@@ -2463,19 +2463,19 @@
     "@clearQueueOnStopEventSubtitle": {
         "description": "Subtitle for the setting that controls if OS stop commands clear the queue."
     },
-    "radioModeMenuTitle": "Choose Radio Mode",
+    "radioModeMenuTitle": "Keep playing",
     "@radioModeMenuTitle": {
         "description": "Title for menu that allows users to choose the radio mode."
     },
-    "loopingOverriddenByRadioSubtitle": "Queue looping is disabled while radio is enabled",
+    "loopingOverriddenByRadioSubtitle": "Repeat is off while Keep playing is on",
     "@loopingOverriddenByRadioSubtitle": {
         "description": "Subtitle displayed in the radio menu to show that queue looping is disabled while radio mode is enabled."
     },
-    "radioFailedSubtitle": "No more radio tracks found. Try changing the mode.",
+    "radioFailedSubtitle": "No more songs found. Try another mode.",
     "@radioFailedSubtitle": {
         "description": "Subtitle displayed in the radio menu to show that no radio tracks could be generated."
     },
-    "radioModeOptionName": "{option, select, reshuffle{Reshuffle} random{Random} similar{Similar} continuous{Continuous} albumMix{Album Mix} other{{option}}}",
+    "radioModeOptionName": "{option, select, reshuffle{Reshuffle} random{Random} similar{Mix from the first song} continuous{Mix from the last song} albumMix{Album Mix} other{{option}}}",
     "@radioModeOptionName": {
         "placeholders": {
             "option": {
@@ -2485,7 +2485,7 @@
         },
         "description": "Radio mode names in radio mode/algorithm dropdown"
     },
-    "radioModeOptionTitle": "{option, select, reshuffle{Reshuffle Mode} random{Random Mode} similar{Similar Mode} continuous{Continuous Mode} albumMix{Album Mix} other{{option}}} Enabled",
+    "radioModeOptionTitle": "{option, select, reshuffle{Reshuffle Mode} random{Random Mode} similar{Mix from the first song} continuous{Mix from the last song} albumMix{Album Mix} other{{option}}} on",
     "@radioModeOptionTitle": {
         "placeholders": {
             "option": {
@@ -2495,23 +2495,23 @@
         },
         "description": "Title displayed in the queue, showing which radio mode/algorithm is currently being used."
     },
-    "radioModeActiveTitle": "Radio Active",
+    "radioModeActiveTitle": "Keep playing is on",
     "@radioModeActiveTitle": {
         "description": "Title displayed in the queue to show that radio mode is enabled and active."
     },
-    "radioModeDisabledTitle": "Radio Disabled",
+    "radioModeDisabledTitle": "Keep playing is off",
     "@radioModeDisabledTitle": {
         "description": "Title displayed in the queue to show that radio mode is disabled."
     },
-    "radioModeInactiveTitle": "Radio Paused",
+    "radioModeInactiveTitle": "Keep playing paused",
     "@radioModeInactiveTitle": {
         "description": "Title displayed in the queue to show that the radio is enabled but not active."
     },
-    "radioModeEnableButtonTitle": "Enable Radio",
+    "radioModeEnableButtonTitle": "Turn on Keep playing",
     "@radioModeEnableButtonTitle": {
         "description": "Title for the option that enables radio mode."
     },
-    "radioModeDisableButtonTitle": "Disable Radio",
+    "radioModeDisableButtonTitle": "Turn off Keep playing",
     "@radioModeDisableButtonTitle": {
         "description": "Title for the option that disables radio mode."
     },
@@ -2615,11 +2615,11 @@
         },
         "description": "Shown as the generic subtitle for radio modes when the user is offline and the random radio mode can't be used since the queue source hasn't been downloaded, when the queue source has no name."
     },
-    "radioNoTracksFound": "Couldn't start radio because no suitable tracks were found.",
+    "radioNoTracksFound": "Couldn't keep playing because no matching songs were found.",
     "@radioNoTracksFound": {
         "description": "Shown when the user tries to start radio mode but no suitable tracks were found to start the radio with."
     },
-    "loopingUnavailableWhileRadioActiveWarning": "Changing the loop mode is not available while radio is active, as the queue will continue endlessly.",
+    "loopingUnavailableWhileRadioActiveWarning": "Repeat is unavailable while Keep playing is on, because the queue never ends.",
     "@loopingUnavailableWhileRadioActiveWarning": {
         "description": "Warning message when trying to change the loop mode while radio is active."
     },
@@ -3448,7 +3448,7 @@
     "@browsePlaybackHistoryActionDescription": {
         "description": "Description of a home screen quick action"
     },
-    "surpriseMeActionDescription": "Starts 'Continuous' radio from a random track",
+    "surpriseMeActionDescription": "Plays a random song, then keeps playing with Mixes",
     "@surpriseMeActionDescription": {
         "description": "Description of a home screen quick action"
     },

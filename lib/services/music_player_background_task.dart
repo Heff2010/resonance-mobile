@@ -302,7 +302,7 @@ class MusicPlayerBackgroundTask extends BaseAudioHandler with SeekHandler, Queue
 
     if (Platform.isWindows || Platform.isLinux) {
       _audioServiceBackgroundTaskLogger.info("Initializing media-kit for Windows/Linux");
-      JustAudioMediaKit.title = "Finamp";
+      JustAudioMediaKit.title = "Resonance";
       JustAudioMediaKit.prefetchPlaylist = true; // cache upcoming tracks, enable gapless playback
       JustAudioMediaKit.bufferSize = FinampSettingsHelper.finampSettings.bufferSizeMegabytes * 1024 * 1024;
       JustAudioMediaKit.ensureInitialized(linux: true, windows: true, macOS: false, iOS: false, android: false);
@@ -771,6 +771,17 @@ class MusicPlayerBackgroundTask extends BaseAudioHandler with SeekHandler, Queue
       return pause();
     } else {
       return play();
+    }
+  }
+
+  /// Android: the app was swiped away from recent apps. Like other music
+  /// apps, keep playing if music is playing (stop it from the notification),
+  /// but if it's paused, stop and remove the notification.
+  @override
+  Future<void> onTaskRemoved() async {
+    if (!_player.playing) {
+      _audioServiceBackgroundTaskLogger.info("App swiped away while paused; stopping");
+      await stop();
     }
   }
 

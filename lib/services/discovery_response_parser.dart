@@ -23,3 +23,7 @@ ClientDiscoveryResponse? parseDiscoveryResponse(List<int> bytes) {
     return null;
   }
 }
+
+/// Emby answers Jellyfin's discovery broadcast too, but Resonance only works
+/// with Jellyfin. Emby names itself in /System/Info/Public ("Emby Server").
+bool isEmbyServer(PublicSystemInfoResult info) => info.productName?.toLowerCase().contains('emby') ?? false;

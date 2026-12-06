@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:resonance/models/jellyfin_models.dart';
 import 'package:resonance/services/discovery_response_parser.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -55,6 +56,16 @@ void main() {
         parseDiscoveryResponse(utf8.encode('{"Address":"http://192.0.2.10:8096"}'))?.address,
         'http://192.0.2.10:8096',
       );
+    });
+  });
+
+  group('Emby servers', () {
+    test('Emby is recognized by its product name', () {
+      expect(isEmbyServer(PublicSystemInfoResult(productName: 'Emby Server')), isTrue);
+    });
+    test('Jellyfin and unknown servers are kept', () {
+      expect(isEmbyServer(PublicSystemInfoResult(productName: 'Jellyfin Server')), isFalse);
+      expect(isEmbyServer(PublicSystemInfoResult()), isFalse);
     });
   });
 }
