@@ -26,6 +26,9 @@ import '../models/music_slices.dart';
 import 'audio_service_helper.dart';
 
 final _radioLogger = Logger("Radio");
+
+/// Songs fetched per Keep playing request ("Mix from the last song").
+const keepPlayingBatchSize = 25;
 final _radioRandom = Random();
 
 /// Returns the amount of tracks that are needed to fill up the radio queue
@@ -278,15 +281,9 @@ Future<void> startRadioPlaybackWithTracks(
 void invalidateRadioCache() {
   final radioMode = FinampSettingsHelper.finampSettings.radioMode;
   final radioState = FinampSettingsHelper.finampSettings.radioEnabled;
-  final providers = GetIt.instance<ProviderContainer>();
   _radioLogger.info("Invalidating radio cache.");
   _radioCacheStateStream.add(
-    RadioCacheState(
-      tracks: [],
-      radioMode: radioMode,
-      seedItem: providers.read(getActiveRadioSeedProvider(radioMode)),
-      radioState: radioState,
-    ),
+    RadioCacheState(tracks: [], radioMode: radioMode, seedItem: currentRadioSeed(radioMode), radioState: radioState),
   );
   _radioCallTimestamps.clear();
 }
@@ -343,7 +340,7 @@ Future<List<BaseItemDto>> generateRadioTracks(
     "overrideSeedItem must be provided if the queue is empty.",
   );
 
-  final actualSeed = overrideSeedItem ?? providers.read(getActiveRadioSeedProvider(selectedRadioMode));
+  final actualSeed = overrideSeedItem ?? currentRadioSeed(selectedRadioMode);
 
   _radioLogger.info(
     "Generating $minNumTracks radio tracks from ${overrideSeedItem == null ? "queue" : "override"} item '${actualSeed?.name}' using '${selectedRadioMode.name}' mode.",
@@ -556,7 +553,12 @@ Future<List<BaseItemDto>> generateRadioTracks(
     );
   }
 
-  /// Like [RadioMode.similar], but based on the last track in the queue, not the original source
+  /// Keep playing: one Mix from the last song in the queue, in the order the
+  /// Mix gives (most alike first). Asks for a batch at a time, so the extra
+  /// songs wait in the radio cache and the next top-ups need no request.
+  ///
+  /// Finamp's version fetched one song per request, each seeded from the one
+  /// before, which sent ~10 requests in a row whenever the queue was topped up.
   Future<List<BaseItemDto>> continuousMode() async {
     if (actualSeed == null) {
       throw Exception("No seed item available for radio generation. Aborting.");
@@ -564,36 +566,22 @@ Future<List<BaseItemDto>> generateRadioTracks(
     if (FinampSettingsHelper.finampSettings.isOffline) {
       throw Exception("Not available offline.");
     }
-    // extra tracks to randomly choose from to introduce non-determinism
-    final randomnessExtraTracks = 5 + (minNumTracks * 1.5).ceil();
-
-    List<BaseItemDto> continuousTracks = [actualSeed];
-    // we fetch tracks one-by-one to be truly continuous from the start. for that we use the while loop and only ever fetch a single track at a time.
-    while (continuousTracks.length < minNumTracks + 1) {
-      final continuousTracksSample = await _getSimilarTracks(
-        // use the last track as the reference so that the radio flows better
-        // if we use the current tracks it always alternates between similar tracks because there's a delay of [minUpcomingRadioTracks] before the related track is played
-        // [seedItem] is only used for generating tracks if there's no queue yet
-        referenceItem: continuousTracks.last,
-        minNumTracks: 1,
-        additionalExistingTracks: cachedTracks + continuousTracks,
-        maxAttempts: 10,
-        randomnessExtraTracks: randomnessExtraTracks,
-        // filter out recent tracks within 90 minutes
-        repetitionThresholdTracks: currentQueue.getTrackCountWithinDuration(Duration(minutes: 90)),
-        // don't use old queue to filter out tracks if we're starting a new queue
-        disableDuplicateFiltering: forNewQueue,
-      );
-      if (continuousTracksSample.isEmpty) {
-        _radioLogger.warning("Failed to find similar track to ${continuousTracks.last.name}. Aborting.");
-        break;
-      } else {
-        continuousTracks.add(continuousTracksSample.first);
-      }
+    final wanted = max(minNumTracks, keepPlayingBatchSize);
+    // a few extra, since the seed and recently played songs are dropped
+    final items = await jellyfinApiHelper.getInstantMix(actualSeed, limit: wanted + 10) ?? [];
+    final skip = <BaseItemId>{
+      actualSeed.id,
+      ...cachedTracks.map((t) => t.id),
+      if (!forNewQueue)
+        ...currentQueue.fullQueue.reversed
+            .take(currentQueue.getTrackCountWithinDuration(const Duration(minutes: 90)))
+            .map((q) => q.baseItem.id),
+    };
+    final picked = items.where((item) => skip.add(item.id)).take(wanted).toList();
+    if (picked.isEmpty) {
+      throw Exception("No new songs in the Mix from '${actualSeed.name}'. Aborting.");
     }
-    // remove actualSeed from list start
-    continuousTracks.removeAt(0);
-    return continuousTracks;
+    return picked;
   }
 
   Future<List<BaseItemDto>> albumMixMode() async {
@@ -1000,6 +988,19 @@ final _albumMixRadioModeAvailabilityStatusProvider = ProviderFamily<RadioModeAva
       ? RadioModeAvailabilityStatus.available
       : RadioModeAvailabilityStatus.unavailableSourceTypeNotSupported;
 });
+
+/// The song Keep playing should start from right now.
+///
+/// For "Mix from the last song" this reads the queue itself rather than
+/// [getActiveRadioSeedProvider]: right after the queue is replaced (say, by a
+/// Drift) the provider can still hold the old queue, and a Mix was seeded from
+/// a song that was no longer queued.
+BaseItemDto? currentRadioSeed(RadioMode radioMode) {
+  if (radioMode == RadioMode.continuous) {
+    return GetIt.instance<QueueService>().getQueue().fullQueue.lastOrNull?.baseItem;
+  }
+  return GetIt.instance<ProviderContainer>().read(getActiveRadioSeedProvider(radioMode));
+}
 
 final getActiveRadioSeedProvider = ProviderFamily<BaseItemDto?, RadioMode>((Ref ref, RadioMode radioMode) {
   final currentQueue = ref.watch(QueueService.queueProvider);

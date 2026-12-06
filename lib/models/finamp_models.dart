@@ -15,7 +15,6 @@ import 'package:resonance/services/radio_service_helper.dart';
 import 'package:resonance/utils/platform_helper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_ce/hive.dart';
@@ -3920,7 +3919,7 @@ class RadioCacheState {
   bool isStillValid() {
     final currentRadioState = FinampSettingsHelper.finampSettings.radioEnabled;
     final currentRadioMode = FinampSettingsHelper.finampSettings.radioMode;
-    final currentSeedItem = GetIt.instance<ProviderContainer>().read(getActiveRadioSeedProvider(currentRadioMode));
+    final currentSeedItem = currentRadioSeed(currentRadioMode);
     return currentRadioState == radioState &&
         currentRadioMode == radioMode &&
         // Ignore incorrect seeds while the queue is actively being manipulated by the radio
