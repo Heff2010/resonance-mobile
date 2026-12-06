@@ -774,6 +774,17 @@ class MusicPlayerBackgroundTask extends BaseAudioHandler with SeekHandler, Queue
     }
   }
 
+  /// Android: the app was swiped away from recent apps. Like other music
+  /// apps, keep playing if music is playing (stop it from the notification),
+  /// but if it's paused, stop and remove the notification.
+  @override
+  Future<void> onTaskRemoved() async {
+    if (!_player.playing) {
+      _audioServiceBackgroundTaskLogger.info("App swiped away while paused; stopping");
+      await stop();
+    }
+  }
+
   @override
   Future<void> stop() async {
     try {
