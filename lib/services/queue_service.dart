@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:app_links/app_links.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:collection/collection.dart';
+import 'package:resonance/services/playback_compatibility.dart';
 import 'package:resonance/components/PlayerScreen/queue_source_helper.dart';
 import 'package:resonance/components/global_snackbar.dart';
 import 'package:resonance/components/now_playing_bar.dart';
@@ -322,7 +323,7 @@ class QueueService {
           .toList(),
     );
     // _audioHandler.queueTitle.add(_order.originalSource.name.toString());
-    _audioHandler.queueTitle.add("Finamp");
+    _audioHandler.queueTitle.add("Resonance");
 
     if (_savedQueueState == SavedQueueState.saving) {
       // Keep the seek position unless the track changed, otherwise a paused queue restores from the start
@@ -1688,7 +1689,8 @@ class QueueService {
         //!!! this ID has to be consistent across the transcoding URL and the playback reporting status, otherwise the server won't show that we're transcoding
         "playSessionId": uuid.v4(),
         "itemJson": item.toJson(setOffline: false),
-        "shouldTranscode": FinampSettingsHelper.finampSettings.shouldTranscode,
+        // Resonance: also convert formats this phone can't play (e.g. WMA)
+        "shouldTranscode": FinampSettingsHelper.finampSettings.shouldTranscode || needsTranscodeForDevice(item),
         "downloadedTrackPath": downloadedTrack?.file?.path,
         "isDownloaded": isDownloaded,
         "android.media.extra.DOWNLOAD_STATUS": isDownloaded ? 2 : 0,
