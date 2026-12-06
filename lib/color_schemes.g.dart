@@ -1,111 +1,161 @@
+// Resonance colours. These match the web player's themes and accents so the
+// phone app and the browser look like the same product.
+//
+// (The file keeps its old name so the rest of the Finamp-based code finds it.)
 import 'package:flutter/material.dart';
-import 'package:dynamic_color/dynamic_color.dart';
-import 'package:resonance/services/finamp_settings_helper.dart';
 
-const jellyfinBlueColor = Color(0xFF00A4DC);
-const jellyfinPurpleColor = Color(0xFFAA5CC3);
+/// Kept for the few widgets that need a fixed "highlight" colour (lyrics,
+/// output switcher). Points at our default accent now.
+const jellyfinBlueColor = Color(0xFFF59E45);
+const jellyfinPurpleColor = Color(0xFFC77DFF);
 
-const lightColorScheme = ColorScheme(
-  brightness: Brightness.light,
-  // Primary
-  primary: Color(0xFF00668A),
-  onPrimary: Color(0xFFFFFFFF),
-  primaryContainer: Color(0xFFC4E8FF),
-  onPrimaryContainer: Color(0xFF001E2C),
-  // Secondary
-  secondary: Color(0xFF406374),
-  onSecondary: Color(0xFFFFFFFF),
-  secondaryContainer: Color(0xFFCCE8F8),
-  onSecondaryContainer: Color(0xFF1B333F),
-  // Tertiary
-  tertiary: Color(0xFF893DA2),
-  onTertiary: Color(0xFFFFFFFF),
-  tertiaryContainer: Color(0xFFFAD7FF),
-  onTertiaryContainer: Color(0xFF330044),
-  // Error
-  error: Color(0xFFBA1A1A),
-  errorContainer: Color(0xFFFFDAD6),
-  onError: Color(0xFFFFFFFF),
-  onErrorContainer: Color(0xFF410002),
-  // Background & Surface
-  background: Color(0xFFFCFDFE),
-  onBackground: Color(0xFF191C1E),
-  surface: Color(0xFFFCFDFE),
-  surfaceContainerHighest: Color(0xFFFCFCFE),
-  onSurface: Color(0xFF191C1E),
-  surfaceVariant: Color(0xFFDDE4E8),
-  onSurfaceVariant: Color(0xFF41484D),
-  // Other colors
-  outline: Color(0xFF727A7F),
-  onInverseSurface: Color(0xFFF0F1F3),
-  inverseSurface: Color(0xFF2E3133),
-  inversePrimary: Color(0xFF7BD0FF),
-  shadow: Color(0xFF000000),
-  surfaceTint: Color(0xFF00668A),
-  outlineVariant: Color(0xFFC0C7CD),
-  scrim: Color(0xFF000000),
+/// One of the accent colours offered in Settings.
+class ResonanceAccent {
+  const ResonanceAccent(this.id, this.name, this.color, this.ink);
+
+  final String id;
+  final String name;
+
+  /// The accent itself, used for buttons, icons and highlights.
+  final Color color;
+
+  /// Text colour that reads well on top of [color].
+  final Color ink;
+}
+
+const resonanceAccents = <ResonanceAccent>[
+  ResonanceAccent("amber", "Amber", Color(0xFFF59E45), Color(0xFF1D1105)),
+  ResonanceAccent("ember", "Ember", Color(0xFFFF5A4E), Color(0xFF1F0503)),
+  ResonanceAccent("rose", "Rose", Color(0xFFF7466A), Color(0xFF1F040A)),
+  ResonanceAccent("orchid", "Orchid", Color(0xFFC77DFF), Color(0xFF1A0B26)),
+  ResonanceAccent("indigo", "Indigo", Color(0xFF7C83FF), Color(0xFF0C0D2B)),
+  ResonanceAccent("sky", "Sky", Color(0xFF3D9BF5), Color(0xFF04131F)),
+  ResonanceAccent("teal", "Teal", Color(0xFF48B9C7), Color(0xFF06191C)),
+  ResonanceAccent("mint", "Mint", Color(0xFF35BF7C), Color(0xFF04190E)),
+  ResonanceAccent("lime", "Lime", Color(0xFFA3D143), Color(0xFF141C03)),
+  ResonanceAccent("graphite", "Graphite", Color(0xFF9A9AA4), Color(0xFF111114)),
+];
+
+const defaultAccent = Color(0xFFF59E45);
+
+/// Drift's own colour, as in the web player.
+const driftColor = Color(0xFF4FBFCB);
+
+/// The named accent for [color], if it is one of ours.
+ResonanceAccent? accentFor(Color? color) {
+  final value = (color ?? defaultAccent).toARGB32();
+  for (final accent in resonanceAccents) {
+    if (accent.color.toARGB32() == value) return accent;
+  }
+  return null;
+}
+
+Color _inkFor(Color accent) {
+  final known = accentFor(accent);
+  if (known != null) return known.ink;
+  return accent.computeLuminance() > 0.35 ? const Color(0xFF111114) : Colors.white;
+}
+
+Color _mix(Color a, Color b, double amountOfA) => Color.lerp(b, a, amountOfA)!;
+
+class _Palette {
+  const _Palette({
+    required this.bg,
+    required this.bg2,
+    required this.bg3,
+    required this.hover,
+    required this.text,
+    required this.muted,
+    required this.faint,
+  });
+
+  final Color bg;
+  final Color bg2;
+  final Color bg3;
+  final Color hover;
+  final Color text;
+  final Color muted;
+  final Color faint;
+}
+
+const _dark = _Palette(
+  bg: Color(0xFF161618),
+  bg2: Color(0xFF1F1F22),
+  bg3: Color(0xFF2A2A2E),
+  hover: Color(0xFF333338),
+  text: Color(0xFFF2F2F4),
+  muted: Color(0xFFA3A3AB),
+  faint: Color(0xFF6F6F78),
 );
 
-const darkColorScheme = ColorScheme(
-  brightness: Brightness.dark,
-  // Primary
-  primary: jellyfinBlueColor,
-  onPrimary: Color(0xFF001E2C),
-  primaryContainer: Color(0xFF004C68),
-  onPrimaryContainer: Color(0xFFC3E7FF),
-  // Secondary
-  secondary: Color(0xFF60B4DD),
-  onSecondary: Color(0xFF112732),
-  secondaryContainer: Color(0xFF206B8C),
-  onSecondaryContainer: Color(0xFFCEEEFF),
-  // Tertiary
-  tertiary: Color(0xFFC979E2),
-  onTertiary: Color(0xFF3D0050),
-  tertiaryContainer: Color(0xFF762A90),
-  onTertiaryContainer: Color(0xFFFAD7FF),
-  // Error
-  error: Color(0xFFFFB4AB),
-  errorContainer: Color(0xFF93000A),
-  onError: Color(0xFF690005),
-  onErrorContainer: Color(0xFFFFDAD6),
-  // Background & Surface
-  background: Color(0xFF101315),
-  onBackground: Color(0xFFE1E2E5),
-  surface: Color(0xFF101315),
-  surfaceContainerHighest: Color(0xFF111A1B),
-  onSurface: Color(0xFFE1E2E5),
-  surfaceVariant: Color(0xFF333A3E),
-  onSurfaceVariant: Color(0xFFC0C7CD),
-  // Other colors
-  outline: Color(0xFF80878C),
-  onInverseSurface: Color(0xFF191C1E),
-  inverseSurface: Color(0xFFE1E2E5),
-  inversePrimary: Color(0xFF00668A),
-  shadow: Color(0xFF000000),
-  surfaceTint: Color(0xFF7BD0FF),
-  outlineVariant: Color(0xFF41484D),
-  scrim: Color(0xFF000000),
+const _black = _Palette(
+  bg: Color(0xFF000000),
+  bg2: Color(0xFF111113),
+  bg3: Color(0xFF1C1C1F),
+  hover: Color(0xFF26262A),
+  text: Color(0xFFF2F2F4),
+  muted: Color(0xFFA3A3AB),
+  faint: Color(0xFF6F6F78),
 );
 
-/// If [color] is provided -> returns a generated color scheme
-/// otherwise falls back to default color schemes
-/// [lightColorScheme] or [darkColorScheme]
+const _light = _Palette(
+  bg: Color(0xFFF6F6F8),
+  bg2: Color(0xFFFFFFFF),
+  bg3: Color(0xFFEBEBEF),
+  hover: Color(0xFFE0E0E6),
+  text: Color(0xFF1B1B1F),
+  muted: Color(0xFF5D5D66),
+  faint: Color(0xFF8E8E98),
+);
+
+/// Builds the app's colours from an accent ([color], or amber when null),
+/// light or dark, and whether the dark theme should use a pure black
+/// background.
 ColorScheme getColorScheme(Color? color, Brightness brightness, bool amoledTheme) {
-  ColorScheme scheme = brightness == Brightness.dark ? darkColorScheme : lightColorScheme;
+  final accent = color ?? defaultAccent;
+  final isLight = brightness == Brightness.light;
+  final p = isLight ? _light : (amoledTheme ? _black : _dark);
 
-  if (color != null) {
-    scheme = ColorScheme.fromSeed(
-      seedColor: color,
-      brightness: brightness,
-      dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
-    );
-  }
+  // In light mode the accent is darkened for text and icons, as on the web.
+  final accentFg = isLight ? _mix(accent, Colors.black, 0.70) : accent;
+  final onAccent = isLight ? Colors.white : _inkFor(accent);
 
-  if (amoledTheme && brightness == Brightness.dark) {
-    scheme = scheme.copyWith(background: Color(0xFF000000), surface: Color(0xFF000000));
-  }
+  final seeded = ColorScheme.fromSeed(
+    seedColor: accent,
+    brightness: brightness,
+    dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+  );
 
-  return scheme;
+  final accentSoft = _mix(accent, p.bg2, isLight ? 0.18 : 0.22);
+
+  return seeded.copyWith(
+    primary: accentFg,
+    onPrimary: onAccent,
+    primaryContainer: accentSoft,
+    onPrimaryContainer: isLight ? _mix(accent, Colors.black, 0.45) : _mix(accent, Colors.white, 0.75),
+    secondary: isLight ? _mix(accent, Colors.black, 0.55) : _mix(accent, Colors.white, 0.80),
+    onSecondary: onAccent,
+    secondaryContainer: p.bg3,
+    onSecondaryContainer: p.text,
+    tertiary: isLight ? _mix(driftColor, Colors.black, 0.70) : driftColor,
+    onTertiary: isLight ? Colors.white : const Color(0xFF06191C),
+    surface: p.bg,
+    onSurface: p.text,
+    onSurfaceVariant: p.muted,
+    surfaceDim: p.bg,
+    surfaceBright: p.bg3,
+    surfaceContainerLowest: p.bg,
+    surfaceContainerLow: isLight ? p.bg2 : _mix(p.bg2, p.bg, 0.5),
+    surfaceContainer: p.bg2,
+    surfaceContainerHigh: p.bg3,
+    surfaceContainerHighest: p.hover,
+    surfaceTint: Colors.transparent,
+    outline: p.faint,
+    outlineVariant: isLight ? p.hover : p.bg3,
+    inverseSurface: p.text,
+    onInverseSurface: p.bg,
+    inversePrimary: isLight ? accent : _mix(accent, Colors.black, 0.70),
+  );
 }
 
 extension WarningColorScheme on ColorScheme {
@@ -113,3 +163,7 @@ extension WarningColorScheme on ColorScheme {
 
   Color get warning => _isLightMode ? const Color(0xFFE4572E) : Color(0xFFFFC759);
 }
+
+/// Default schemes (amber accent), for code that needs a fixed scheme.
+final lightColorScheme = getColorScheme(null, Brightness.light, false);
+final darkColorScheme = getColorScheme(null, Brightness.dark, false);

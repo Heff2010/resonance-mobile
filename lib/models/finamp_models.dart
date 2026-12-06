@@ -118,7 +118,7 @@ class DefaultSettings {
   // These consts are so that we can easily keep the same default for
   // FinampSettings's constructor and Hive's defaultValue.
   static const isOffline = false;
-  static const themeMode = ThemeMode.system;
+  static const themeMode = ThemeMode.dark;
   static const amoledTheme = false;
   static const Locale? locale = null;
   static const Color? accentColor = null;
@@ -328,7 +328,7 @@ class DefaultSettings {
   static int get gridImageSize => isDesktop ? gridImageSizeDesktop : gridImageSizeMobile;
   static const useAndroidGainEffect = true;
   static const ClientCertificate? clientCertificate = null;
-  static const showQuickActionsBanner = true;
+  static const showQuickActionsBanner = false;
   static const closeToTray = false;
   static const minimizeToTray = false;
   static const startMinimizedToTray = false;

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:resonance/services/finamp_user_helper.dart';
 import 'package:resonance/screens/login_screen.dart';
-import 'package:resonance/screens/music_screen.dart';
+import 'package:resonance/screens/resonance_shell.dart';
 import 'package:resonance/screens/view_selector.dart';
 
 class SplashScreen extends StatelessWidget {
@@ -19,7 +19,7 @@ class SplashScreen extends StatelessWidget {
     } else if (finampUserHelper.currentUser!.currentView == null) {
       return const ViewSelector();
     } else {
-      return const MusicScreen();
+      return const ResonanceShell();
     }
   }
 }

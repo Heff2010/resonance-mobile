@@ -210,6 +210,13 @@ class TrackListTile extends ConsumerWidget {
         return;
       }
 
+      // A song picked from Search or the Tracks list plays on its own and
+      // rolls straight into a Mix, instead of queueing the whole list.
+      if (parentPlayable is MusicScreenPlayable) {
+        await GetIt.instance<AudioServiceHelper>().playSongThenMix(item);
+        return;
+      }
+
       final FinampPlayable sourcedParent;
       if (parentPlayable case MusicScreenPlayable musicScreen) {
         sourcedParent = MusicScreenPlayable(

@@ -107,6 +107,7 @@ import 'screens/language_selection_screen.dart';
 import 'screens/layout_settings_screen.dart';
 import 'screens/logs_screen.dart';
 import 'screens/music_screen.dart';
+import 'screens/resonance_shell.dart';
 import 'screens/player_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/splash_screen.dart';
@@ -1013,6 +1014,51 @@ class _FinampState extends State<Finamp> with WindowListener {
   }
 }
 
+/// Every named screen in the app. Also used by the tab navigators inside
+/// [ResonanceShell], so album and artist pages open inside a tab.
+final Map<String, WidgetBuilder> appRoutes = {
+  SplashScreen.routeName: (context) => const SplashScreen(),
+  LoginScreen.routeName: (context) => const LoginScreen(),
+  AdvancedLoginOptionsScreen.routeName: (context) => const AdvancedLoginOptionsScreen(),
+  ViewSelector.routeName: (context) => const ViewSelector(),
+  MusicScreen.routeName: (context) => const ResonanceShell(),
+  AlbumScreen.routeName: (context) => const AlbumScreen(),
+  ArtistScreen.routeName: (context) => const ArtistScreen(),
+  GenreScreen.routeName: (context) => const GenreScreen(),
+  PlayerScreen.routeName: (context) => const PlayerScreen(key: ValueKey(PlayerScreen.routeName)),
+  DownloadsScreen.routeName: (context) => const DownloadsScreen(),
+  ActiveDownloadsScreen.routeName: (context) => const ActiveDownloadsScreen(),
+  PlaybackHistoryScreen.routeName: (context) => const PlaybackHistoryScreen(),
+  LogsScreen.routeName: (context) => const LogsScreen(),
+  QueueRestoreScreen.routeName: (context) => const QueueRestoreScreen(),
+  SettingsScreen.routeName: (context) => const SettingsScreen(),
+  HomeScreenSettingsScreen.routeName: (context) => const HomeScreenSettingsScreen(),
+  TranscodingSettingsScreen.routeName: (context) => const TranscodingSettingsScreen(),
+  DownloadsLocationScreen.routeName: (context) => const DownloadsLocationScreen(),
+  DownloadsSettingsScreen.routeName: (context) => const DownloadsSettingsScreen(),
+  AddDownloadLocationScreen.routeName: (context) => const AddDownloadLocationScreen(),
+  PlaybackReportingSettingsScreen.routeName: (context) => const PlaybackReportingSettingsScreen(),
+  AudioServiceSettingsScreen.routeName: (context) => const AudioServiceSettingsScreen(),
+  VolumeNormalizationSettingsScreen.routeName: (context) => const VolumeNormalizationSettingsScreen(),
+  InteractionSettingsScreen.routeName: (context) => const InteractionSettingsScreen(),
+  TabsSettingsScreen.routeName: (context) => const TabsSettingsScreen(),
+  ContentViewTypeSettingsScreen.routeName: (context) => const ContentViewTypeSettingsScreen(),
+  LayoutSettingsScreen.routeName: (context) => const LayoutSettingsScreen(),
+  CustomizationSettingsScreen.routeName: (context) => const CustomizationSettingsScreen(),
+  PlayerSettingsScreen.routeName: (context) => const PlayerSettingsScreen(),
+  LyricsSettingsScreen.routeName: (context) => const LyricsSettingsScreen(),
+  LanguageSelectionScreen.routeName: (context) => const LanguageSelectionScreen(),
+  AlbumSettingsScreen.routeName: (context) => const AlbumSettingsScreen(),
+  ArtistSettingsScreen.routeName: (context) => const ArtistSettingsScreen(),
+  GenreSettingsScreen.routeName: (context) => const GenreSettingsScreen(),
+  NetworkSettingsScreen.routeName: (context) => const NetworkSettingsScreen(),
+  AccessibilitySettingsScreen.routeName: (context) => const AccessibilitySettingsScreen(),
+  PlaylistEditScreen.routeName: (context) =>
+      PlaylistEditScreen(playlist: ModalRoute.settingsOf(context)!.arguments as BaseItemDto),
+  QuickSettingsScreen.routeName: (context) => const QuickSettingsScreen(),
+  //ShowAllScreen.routeName: (context) => const ShowAllScreen(),
+};
+
 class FinampApp extends ConsumerWidget {
   const FinampApp({super.key});
 
@@ -1037,48 +1083,7 @@ class FinampApp extends ConsumerWidget {
         : null;
     return MaterialApp(
       title: "Resonance",
-      routes: {
-        SplashScreen.routeName: (context) => const SplashScreen(),
-        LoginScreen.routeName: (context) => const LoginScreen(),
-        AdvancedLoginOptionsScreen.routeName: (context) => const AdvancedLoginOptionsScreen(),
-        ViewSelector.routeName: (context) => const ViewSelector(),
-        MusicScreen.routeName: (context) => const MusicScreen(),
-        AlbumScreen.routeName: (context) => const AlbumScreen(),
-        ArtistScreen.routeName: (context) => const ArtistScreen(),
-        GenreScreen.routeName: (context) => const GenreScreen(),
-        PlayerScreen.routeName: (context) => const PlayerScreen(key: ValueKey(PlayerScreen.routeName)),
-        DownloadsScreen.routeName: (context) => const DownloadsScreen(),
-        ActiveDownloadsScreen.routeName: (context) => const ActiveDownloadsScreen(),
-        PlaybackHistoryScreen.routeName: (context) => const PlaybackHistoryScreen(),
-        LogsScreen.routeName: (context) => const LogsScreen(),
-        QueueRestoreScreen.routeName: (context) => const QueueRestoreScreen(),
-        SettingsScreen.routeName: (context) => const SettingsScreen(),
-        HomeScreenSettingsScreen.routeName: (context) => const HomeScreenSettingsScreen(),
-        TranscodingSettingsScreen.routeName: (context) => const TranscodingSettingsScreen(),
-        DownloadsLocationScreen.routeName: (context) => const DownloadsLocationScreen(),
-        DownloadsSettingsScreen.routeName: (context) => const DownloadsSettingsScreen(),
-        AddDownloadLocationScreen.routeName: (context) => const AddDownloadLocationScreen(),
-        PlaybackReportingSettingsScreen.routeName: (context) => const PlaybackReportingSettingsScreen(),
-        AudioServiceSettingsScreen.routeName: (context) => const AudioServiceSettingsScreen(),
-        VolumeNormalizationSettingsScreen.routeName: (context) => const VolumeNormalizationSettingsScreen(),
-        InteractionSettingsScreen.routeName: (context) => const InteractionSettingsScreen(),
-        TabsSettingsScreen.routeName: (context) => const TabsSettingsScreen(),
-        ContentViewTypeSettingsScreen.routeName: (context) => const ContentViewTypeSettingsScreen(),
-        LayoutSettingsScreen.routeName: (context) => const LayoutSettingsScreen(),
-        CustomizationSettingsScreen.routeName: (context) => const CustomizationSettingsScreen(),
-        PlayerSettingsScreen.routeName: (context) => const PlayerSettingsScreen(),
-        LyricsSettingsScreen.routeName: (context) => const LyricsSettingsScreen(),
-        LanguageSelectionScreen.routeName: (context) => const LanguageSelectionScreen(),
-        AlbumSettingsScreen.routeName: (context) => const AlbumSettingsScreen(),
-        ArtistSettingsScreen.routeName: (context) => const ArtistSettingsScreen(),
-        GenreSettingsScreen.routeName: (context) => const GenreSettingsScreen(),
-        NetworkSettingsScreen.routeName: (context) => const NetworkSettingsScreen(),
-        AccessibilitySettingsScreen.routeName: (context) => const AccessibilitySettingsScreen(),
-        PlaylistEditScreen.routeName: (context) =>
-            PlaylistEditScreen(playlist: ModalRoute.settingsOf(context)!.arguments as BaseItemDto),
-        QuickSettingsScreen.routeName: (context) => const QuickSettingsScreen(),
-        //ShowAllScreen.routeName: (context) => const ShowAllScreen(),
-      },
+      routes: appRoutes,
       initialRoute: SplashScreen.routeName,
       navigatorObservers: [SplitScreenNavigatorObserver(), KeepScreenOnObserver()],
       builder: buildPlayerSplitScreenScaffold,
@@ -1161,8 +1166,8 @@ class FinampErrorApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      theme: ThemeData(brightness: Brightness.light, colorScheme: lightColorScheme),
-      darkTheme: ThemeData(brightness: Brightness.dark, colorScheme: darkColorScheme),
+      theme: ThemeData(brightness: Brightness.light, colorScheme: getColorScheme(null, Brightness.light, false)),
+      darkTheme: ThemeData(brightness: Brightness.dark, colorScheme: getColorScheme(null, Brightness.dark, false)),
       supportedLocales: AppLocalizations.supportedLocales,
       home: ErrorScreen(error: error, trace: trace),
       scaffoldMessengerKey: GlobalSnackbar.rawMaterialAppScaffoldKey,

@@ -204,7 +204,7 @@ class MusicScreenDrawer extends ConsumerWidget {
                                 child: Icon(Icons.warning, size: 20.0),
                               ),
                               title: Text(AppLocalizations.of(context)!.logs, style: TextStyle(fontSize: 15.0)),
-                              onTap: () => Navigator.of(context).pushNamed(LogsScreen.routeName),
+                              onTap: () => Navigator.of(context, rootNavigator: true).pushNamed(LogsScreen.routeName),
                               dense: true,
                             ),
                             ListTile(
@@ -213,7 +213,8 @@ class MusicScreenDrawer extends ConsumerWidget {
                                 child: Icon(Icons.settings, size: 20.0),
                               ),
                               title: Text(AppLocalizations.of(context)!.settings, style: TextStyle(fontSize: 15.0)),
-                              onTap: () => Navigator.of(context).pushNamed(SettingsScreen.routeName),
+                              onTap: () =>
+                                  Navigator.of(context, rootNavigator: true).pushNamed(SettingsScreen.routeName),
                               dense: true,
                             ),
                           ],

@@ -94,6 +94,33 @@ class AudioServiceHelper {
     }
   }
 
+  /// Plays [song] now, followed by a Mix from it. This is what tapping a single
+  /// song in Search (or the Tracks list) does, like the web player.
+  Future<void> playSongThenMix(jellyfin_models.BaseItemDto song) async {
+    List<jellyfin_models.BaseItemDto> mix = [];
+    if (!FinampSettingsHelper.finampSettings.isOffline) {
+      try {
+        mix = await _jellyfinApiHelper.getInstantMix(song) ?? [];
+      } catch (e) {
+        // Still play the song; Keep playing can add more later.
+        audioServiceHelperLogger.warning("Couldn't get a Mix for ${song.name}: $e");
+      }
+    }
+    await _queueService.startPlayback(
+      items: [song, ...mix.where((track) => track.id != song.id)],
+      source: QueueItemSource(
+        type: QueueItemSourceType.trackMix,
+        name: QueueItemSourceName(
+          type: song.name != null ? QueueItemSourceNameType.mix : QueueItemSourceNameType.instantMix,
+          localizationParameter: song.name ?? "",
+        ),
+        id: song.id,
+        item: song,
+      ),
+      order: FinampPlaybackOrder.linear,
+    );
+  }
+
   /// Start instant mix from item.
   Future<void> startInstantMixForItem(jellyfin_models.BaseItemDto item) async {
     List<jellyfin_models.BaseItemDto>? items;
