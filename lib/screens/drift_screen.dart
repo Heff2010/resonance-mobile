@@ -38,6 +38,9 @@ class _DriftScreenState extends State<DriftScreen> {
   int _length = 20;
   bool _working = false;
   String? _error;
+  // The last Drift made, so "Save as playlist" saves the same songs you played.
+  List<BaseItemDto>? _cache;
+  String? _cacheKey;
 
   @override
   void dispose() {
@@ -78,6 +81,8 @@ class _DriftScreenState extends State<DriftScreen> {
   Future<List<BaseItemDto>?> _makeDrift() async {
     final end = _end;
     if (end == null) return null;
+    final key = "${end.id}/$_length";
+    if (_cacheKey == key && _cache != null) return _cache;
     setState(() {
       _working = true;
       _error = null;
@@ -88,6 +93,8 @@ class _DriftScreenState extends State<DriftScreen> {
         songs.map((s) => BaseItemId(s.id)).toList(),
       );
       if (items.isEmpty) throw const ResonanceException("Resonance couldn't find songs for that Drift.");
+      _cache = items;
+      _cacheKey = key;
       return items;
     } on ResonanceException catch (e) {
       if (mounted) setState(() => _error = e.message);
@@ -122,7 +129,7 @@ class _DriftScreenState extends State<DriftScreen> {
   Future<void> _save() async {
     final name = await showDialog<String>(
       context: context,
-      builder: (context) => _NameDialog(initial: _driftName),
+      builder: (context) => PlaylistNameDialog(initial: _driftName),
     );
     if (name == null) return;
     final items = await _makeDrift();
@@ -292,15 +299,15 @@ class _SongRow extends StatelessWidget {
   }
 }
 
-class _NameDialog extends StatefulWidget {
-  const _NameDialog({required this.initial});
+class PlaylistNameDialog extends StatefulWidget {
+  const PlaylistNameDialog({required this.initial});
   final String initial;
 
   @override
-  State<_NameDialog> createState() => _NameDialogState();
+  State<PlaylistNameDialog> createState() => _PlaylistNameDialogState();
 }
 
-class _NameDialogState extends State<_NameDialog> {
+class _PlaylistNameDialogState extends State<PlaylistNameDialog> {
   late final _controller = TextEditingController(text: widget.initial);
 
   @override
@@ -317,6 +324,11 @@ class _NameDialogState extends State<_NameDialog> {
         controller: _controller,
         autofocus: true,
         decoration: const InputDecoration(labelText: "Playlist name"),
+        textInputAction: TextInputAction.done,
+        onSubmitted: (value) {
+          final name = value.trim();
+          if (name.isNotEmpty) Navigator.pop(context, name);
+        },
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: const Text("Cancel")),

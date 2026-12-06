@@ -11,7 +11,7 @@ import 'package:resonance/components/global_snackbar.dart';
 import 'package:resonance/models/finamp_models.dart';
 import 'package:resonance/models/jellyfin_models.dart';
 import 'package:resonance/screens/drift_screen.dart';
-import 'package:resonance/services/audio_service_helper.dart';
+import 'package:resonance/screens/mix_builder_screen.dart';
 import 'package:resonance/services/jellyfin_api_helper.dart';
 import 'package:resonance/services/queue_service.dart';
 import 'package:resonance/services/resonance_gateway.dart';
@@ -96,7 +96,9 @@ class _MixScreenState extends State<MixScreen> {
     setState(() => _busyId = id);
     try {
       final item = await _itemFor(id);
-      await GetIt.instance<AudioServiceHelper>().startInstantMixForItem(item);
+      if (!mounted) return;
+      setState(() => _busyId = null);
+      await MixBuilderScreen.open(context, item);
     } catch (e) {
       GlobalSnackbar.error(e);
     } finally {
@@ -147,7 +149,7 @@ class _MixScreenState extends State<MixScreen> {
                 subtitle: "${item.name ?? ""}${item.albumArtist != null ? " · ${item.albumArtist}" : ""}",
                 actions: [
                   FilledButton.icon(
-                    onPressed: _busyId != null ? null : () => _startMix(item.id.raw),
+                    onPressed: _busyId != null ? null : () => MixBuilderScreen.open(context, item),
                     icon: const Icon(TablerIcons.wave_sine, size: 18),
                     label: const Text("Mix"),
                   ),
@@ -165,7 +167,8 @@ class _MixScreenState extends State<MixScreen> {
             color: scheme.primary,
             icon: TablerIcons.wave_sine,
             title: "Mix",
-            subtitle: "Pick a song and Resonance plays songs that sound like it.",
+            subtitle:
+                "Pick a song and Resonance finds songs that sound like it. Play it, queue it or save it as a playlist.",
           ),
           const SizedBox(height: 8),
           _FeatureCard(
