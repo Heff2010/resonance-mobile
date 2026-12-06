@@ -7,60 +7,60 @@ import 'package:app_links/app_links.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:background_downloader/background_downloader.dart';
 import 'package:collection/collection.dart';
-import 'package:finamp/color_schemes.g.dart';
-import 'package:finamp/components/Buttons/cta_medium.dart';
-import 'package:finamp/gen/assets.gen.dart';
-import 'package:finamp/hive_registrar.g.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/models/jellyfin_models.dart';
-import 'package:finamp/models/locale_adapter.dart';
-import 'package:finamp/models/music_models.dart';
-import 'package:finamp/screens/accessibility_settings_screen.dart';
-import 'package:finamp/screens/advanced_login_options_screen.dart';
-import 'package:finamp/screens/album_settings_screen.dart';
-import 'package:finamp/screens/artist_settings_screen.dart';
-import 'package:finamp/screens/content_view_type_settings_screen.dart';
-import 'package:finamp/screens/downloads_settings_screen.dart';
-import 'package:finamp/screens/genre_settings_screen.dart';
-import 'package:finamp/screens/home_screen_settings_screen.dart';
-import 'package:finamp/screens/interaction_settings_screen.dart';
-import 'package:finamp/screens/login_screen.dart';
-import 'package:finamp/screens/lyrics_settings_screen.dart';
-import 'package:finamp/screens/network_settings_screen.dart';
-import 'package:finamp/screens/playback_history_screen.dart';
-import 'package:finamp/screens/playback_reporting_settings_screen.dart';
-import 'package:finamp/screens/player_settings_screen.dart';
-import 'package:finamp/screens/playlist_edit_screen.dart';
-import 'package:finamp/screens/queue_restore_screen.dart';
-import 'package:finamp/screens/quick_settings_screen.dart';
-import 'package:finamp/services/album_image_provider.dart';
-import 'package:finamp/services/android_auto_helper.dart';
-import 'package:finamp/services/audio_service_smtc.dart';
-import 'package:finamp/services/carplay_helper.dart';
-import 'package:finamp/services/client_certificate_installer.dart';
-import 'package:finamp/services/current_album_image_provider.dart';
-import 'package:finamp/services/data_source_service.dart';
-import 'package:finamp/services/dbus_manager.dart';
-import 'package:finamp/services/discord_rpc.dart';
-import 'package:finamp/services/downloads_service.dart';
-import 'package:finamp/services/downloads_service_backend.dart';
-import 'package:finamp/services/finamp_logs_helper.dart';
-import 'package:finamp/services/finamp_settings_helper.dart';
-import 'package:finamp/services/finamp_user_helper.dart';
-import 'package:finamp/services/ios_helpers.dart';
-import 'package:finamp/services/item_by_id_provider.dart';
-import 'package:finamp/services/item_helper.dart';
-import 'package:finamp/services/keep_screen_on_helper.dart';
-import 'package:finamp/services/music_providers.dart';
-import 'package:finamp/services/network_manager.dart';
-import 'package:finamp/services/offline_listen_helper.dart';
-import 'package:finamp/services/playback_history_service.dart';
-import 'package:finamp/services/playon_service.dart';
-import 'package:finamp/services/queue_service.dart';
-import 'package:finamp/services/theme_provider.dart';
-import 'package:finamp/services/tray_service.dart';
-import 'package:finamp/services/ui_overlay_setter_observer.dart';
-import 'package:finamp/services/widget_bindings_observer_provider.dart';
+import 'package:resonance/color_schemes.g.dart';
+import 'package:resonance/components/Buttons/cta_medium.dart';
+import 'package:resonance/gen/assets.gen.dart';
+import 'package:resonance/hive_registrar.g.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/models/jellyfin_models.dart';
+import 'package:resonance/models/locale_adapter.dart';
+import 'package:resonance/models/music_models.dart';
+import 'package:resonance/screens/accessibility_settings_screen.dart';
+import 'package:resonance/screens/advanced_login_options_screen.dart';
+import 'package:resonance/screens/album_settings_screen.dart';
+import 'package:resonance/screens/artist_settings_screen.dart';
+import 'package:resonance/screens/content_view_type_settings_screen.dart';
+import 'package:resonance/screens/downloads_settings_screen.dart';
+import 'package:resonance/screens/genre_settings_screen.dart';
+import 'package:resonance/screens/home_screen_settings_screen.dart';
+import 'package:resonance/screens/interaction_settings_screen.dart';
+import 'package:resonance/screens/login_screen.dart';
+import 'package:resonance/screens/lyrics_settings_screen.dart';
+import 'package:resonance/screens/network_settings_screen.dart';
+import 'package:resonance/screens/playback_history_screen.dart';
+import 'package:resonance/screens/playback_reporting_settings_screen.dart';
+import 'package:resonance/screens/player_settings_screen.dart';
+import 'package:resonance/screens/playlist_edit_screen.dart';
+import 'package:resonance/screens/queue_restore_screen.dart';
+import 'package:resonance/screens/quick_settings_screen.dart';
+import 'package:resonance/services/album_image_provider.dart';
+import 'package:resonance/services/android_auto_helper.dart';
+import 'package:resonance/services/audio_service_smtc.dart';
+import 'package:resonance/services/carplay_helper.dart';
+import 'package:resonance/services/client_certificate_installer.dart';
+import 'package:resonance/services/current_album_image_provider.dart';
+import 'package:resonance/services/data_source_service.dart';
+import 'package:resonance/services/dbus_manager.dart';
+import 'package:resonance/services/discord_rpc.dart';
+import 'package:resonance/services/downloads_service.dart';
+import 'package:resonance/services/downloads_service_backend.dart';
+import 'package:resonance/services/finamp_logs_helper.dart';
+import 'package:resonance/services/finamp_settings_helper.dart';
+import 'package:resonance/services/finamp_user_helper.dart';
+import 'package:resonance/services/ios_helpers.dart';
+import 'package:resonance/services/item_by_id_provider.dart';
+import 'package:resonance/services/item_helper.dart';
+import 'package:resonance/services/keep_screen_on_helper.dart';
+import 'package:resonance/services/music_providers.dart';
+import 'package:resonance/services/network_manager.dart';
+import 'package:resonance/services/offline_listen_helper.dart';
+import 'package:resonance/services/playback_history_service.dart';
+import 'package:resonance/services/playon_service.dart';
+import 'package:resonance/services/queue_service.dart';
+import 'package:resonance/services/theme_provider.dart';
+import 'package:resonance/services/tray_service.dart';
+import 'package:resonance/services/ui_overlay_setter_observer.dart';
+import 'package:resonance/services/widget_bindings_observer_provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -450,7 +450,7 @@ Future<void> _setupOSIntegration(List<String> commandLineArgs) async {
   }
 
   if (Platform.isAndroid) {
-    var themeModeChannel = MethodChannel("com.unicornsonlsd.finamp/set_native_theme");
+    var themeModeChannel = MethodChannel("com.heff2010.resonance/set_native_theme");
     GetIt.instance<ProviderContainer>().listen(finampSettingsProvider.themeMode, (_, mode) {
       _mainLog.info("Setting android native theme to $mode");
       themeModeChannel.invokeMethod("setNativeThemeMode", {
@@ -478,9 +478,9 @@ Future<void> _setupPlaybackServices() async {
     builder: () => MusicPlayerBackgroundTask(),
     config: AudioServiceConfig(
       androidStopForegroundOnPause: FinampSettingsHelper.finampSettings.androidStopForegroundOnPause,
-      androidNotificationChannelName: "Finamp",
+      androidNotificationChannelName: "Resonance",
       androidNotificationIcon: "mipmap/white",
-      androidNotificationChannelId: "com.unicornsonlsd.finamp.audio",
+      androidNotificationChannelId: "com.heff2010.resonance.audio",
       // notificationColor: TODO use the theme color for older versions of Android,
       // We will handle preloading artwork ourselves
       preloadArtwork: false,
@@ -782,7 +782,7 @@ Future<void> _migrateDownloadsFileOwner() async {
     return;
   }
   if (!FinampSettingsHelper.finampSettings.hasCompletedDownloadsFileOwnerMigration) {
-    var downloadsServiceChannel = MethodChannel("com.unicornsonlsd.finamp/downloads_service");
+    var downloadsServiceChannel = MethodChannel("com.heff2010.resonance/downloads_service");
     var downloadLocations = FinampSettingsHelper.finampSettings.downloadLocationsMap;
     var downloadPaths = downloadLocations.values.map((e) => e.currentPath).toList();
     await downloadsServiceChannel.invokeMethod("fixDownloadsFileOwner", <String, dynamic>{
@@ -1034,7 +1034,7 @@ class FinampApp extends ConsumerWidget {
           )
         : null;
     return MaterialApp(
-      title: "Finamp",
+      title: "Resonance",
       routes: {
         SplashScreen.routeName: (context) => const SplashScreen(),
         LoginScreen.routeName: (context) => const LoginScreen(),
@@ -1152,7 +1152,7 @@ class FinampErrorApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: "Finamp",
+      title: "Resonance",
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

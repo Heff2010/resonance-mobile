@@ -1,7 +1,7 @@
-import 'package:finamp/components/SettingsScreen/finamp_settings_dropdown.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/services/finamp_settings_helper.dart';
+import 'package:resonance/components/SettingsScreen/finamp_settings_dropdown.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/services/finamp_settings_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

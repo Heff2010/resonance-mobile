@@ -1,8 +1,8 @@
 import 'package:audio_service/audio_service.dart';
-import 'package:finamp/components/global_snackbar.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/models/jellyfin_models.dart';
-import 'package:finamp/services/downloads_service.dart';
+import 'package:resonance/components/global_snackbar.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/models/jellyfin_models.dart';
+import 'package:resonance/services/downloads_service.dart';
 import 'package:get_it/get_it.dart';
 import 'package:logging/logging.dart';
 

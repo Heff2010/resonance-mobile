@@ -1,13 +1,13 @@
-import 'package:finamp/components/DownloadsScreen/download_error_screen_button.dart';
-import 'package:finamp/components/DownloadsScreen/downloaded_items_list.dart';
-import 'package:finamp/components/DownloadsScreen/downloads_overview.dart';
-import 'package:finamp/components/DownloadsScreen/repair_downloads_button.dart';
-import 'package:finamp/components/DownloadsScreen/sync_downloads_button.dart';
-import 'package:finamp/components/finamp_app_bar_back_button.dart';
-import 'package:finamp/components/global_snackbar.dart';
-import 'package:finamp/components/padded_custom_scrollview.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/models/finamp_models.dart';
+import 'package:resonance/components/DownloadsScreen/download_error_screen_button.dart';
+import 'package:resonance/components/DownloadsScreen/downloaded_items_list.dart';
+import 'package:resonance/components/DownloadsScreen/downloads_overview.dart';
+import 'package:resonance/components/DownloadsScreen/repair_downloads_button.dart';
+import 'package:resonance/components/DownloadsScreen/sync_downloads_button.dart';
+import 'package:resonance/components/finamp_app_bar_back_button.dart';
+import 'package:resonance/components/global_snackbar.dart';
+import 'package:resonance/components/padded_custom_scrollview.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/models/finamp_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 

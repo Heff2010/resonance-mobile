@@ -1,7 +1,7 @@
 import 'package:collection/collection.dart';
-import 'package:finamp/extensions/text_scaler.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/models/finamp_models.dart';
+import 'package:resonance/extensions/text_scaler.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/models/finamp_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

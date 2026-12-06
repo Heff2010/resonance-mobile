@@ -1,0 +1,14 @@
+Resonance for iPhone and Android
+================================
+
+This app is based on Finamp (https://github.com/jmshrv/finamp),
+Copyright (c) James Harvey and the Finamp contributors,
+licensed under the Mozilla Public License 2.0.
+
+It started from Finamp commit c5038f6d66ac679bf84bec8df13b3a78de660fc7
+(2026-12-05). The changes made since are in this repository's git history.
+
+The Resonance changes are also licensed under the Mozilla Public
+License 2.0. See LICENSE.
+
+Resonance is not affiliated with or endorsed by the Finamp project.

@@ -1,9 +1,9 @@
-import 'package:finamp/color_schemes.g.dart';
-import 'package:finamp/extensions/color_extensions.dart';
-import 'package:finamp/extensions/string.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/services/finamp_settings_helper.dart';
-import 'package:finamp/services/widget_bindings_observer_provider.dart';
+import 'package:resonance/color_schemes.g.dart';
+import 'package:resonance/extensions/color_extensions.dart';
+import 'package:resonance/extensions/string.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/services/finamp_settings_helper.dart';
+import 'package:resonance/services/widget_bindings_observer_provider.dart';
 import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

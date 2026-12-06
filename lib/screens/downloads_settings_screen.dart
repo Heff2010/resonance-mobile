@@ -1,14 +1,14 @@
 import 'dart:io';
 
-import 'package:finamp/components/AlbumScreen/download_button.dart';
-import 'package:finamp/components/finamp_app_bar_back_button.dart';
-import 'package:finamp/components/global_snackbar.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/screens/downloads_location_screen.dart';
-import 'package:finamp/services/downloads_service.dart';
-import 'package:finamp/services/finamp_settings_helper.dart';
-import 'package:finamp/services/finamp_user_helper.dart';
+import 'package:resonance/components/AlbumScreen/download_button.dart';
+import 'package:resonance/components/finamp_app_bar_back_button.dart';
+import 'package:resonance/components/global_snackbar.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/screens/downloads_location_screen.dart';
+import 'package:resonance/services/downloads_service.dart';
+import 'package:resonance/services/finamp_settings_helper.dart';
+import 'package:resonance/services/finamp_user_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_it/get_it.dart';

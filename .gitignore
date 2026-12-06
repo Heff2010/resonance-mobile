@@ -144,3 +144,7 @@ integration_test/testing
 
 # FVM Version Cache
 .fvm/
+# Desktop targets were removed; flutter pub get can still create these
+/linux/
+/macos/
+/windows/

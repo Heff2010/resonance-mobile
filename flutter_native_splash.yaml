@@ -1,13 +1,13 @@
-# Mirrors the app theme backgrounds from lib/color_schemes.g.dart:
-# - lightColorScheme.background = #FCFDFE
-# - darkColorScheme.background = #101315
+# Matches the Resonance web player backgrounds:
+# - light background = #F6F6F8
+# - dark background = #161618
 flutter_native_splash:
   android: true
   ios: true
   web: false
 
-  color: "#FCFDFE"
-  color_dark: "#101315"
+  color: "#F6F6F8"
+  color_dark: "#161618"
   image: assets/icon/icon_foreground.png
   image_ios: assets/icon/splash_ios_light.png
   android_gravity: center
@@ -20,6 +20,6 @@ flutter_native_splash:
     - ios/Runner/Info-Release.plist
 
   android_12:
-    color: "#FCFDFE"
-    color_dark: "#101315"
+    color: "#F6F6F8"
+    color_dark: "#161618"
     image: assets/icon/icon_foreground.png

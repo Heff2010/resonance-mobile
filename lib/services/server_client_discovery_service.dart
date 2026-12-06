@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:finamp/components/global_snackbar.dart';
-import 'package:finamp/models/jellyfin_models.dart';
-import 'package:finamp/services/discovery_response_parser.dart';
-import 'package:finamp/services/finamp_user_helper.dart';
+import 'package:resonance/components/global_snackbar.dart';
+import 'package:resonance/models/jellyfin_models.dart';
+import 'package:resonance/services/discovery_response_parser.dart';
+import 'package:resonance/services/finamp_user_helper.dart';
 import 'package:get_it/get_it.dart';
 import 'package:logging/logging.dart';
 

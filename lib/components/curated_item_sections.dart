@@ -1,15 +1,15 @@
 import 'dart:math' as math;
 
-import 'package:finamp/components/AlbumScreen/album_screen_content.dart';
-import 'package:finamp/components/curated_item_filter_row.dart';
-import 'package:finamp/components/item_collections_sliver_list.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/models/jellyfin_models.dart';
+import 'package:resonance/components/AlbumScreen/album_screen_content.dart';
+import 'package:resonance/components/curated_item_filter_row.dart';
+import 'package:resonance/components/item_collections_sliver_list.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/models/jellyfin_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sticky_header/flutter_sticky_header.dart';
-import 'package:finamp/components/MusicScreen/sort_and_filter_row.dart';
+import 'package:resonance/components/MusicScreen/sort_and_filter_row.dart';
 
 class TracksSection extends ConsumerStatefulWidget {
   const TracksSection({

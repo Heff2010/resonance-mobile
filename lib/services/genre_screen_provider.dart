@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:finamp/components/curated_item_filter_row.dart';
+import 'package:resonance/components/curated_item_filter_row.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_it/get_it.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';

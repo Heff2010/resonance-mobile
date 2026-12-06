@@ -1,19 +1,19 @@
 import 'dart:async';
 
-import 'package:finamp/components/themed_bottom_sheet.dart';
-import 'package:finamp/menus/components/menuEntries/adaptive_download_lock_delete_menu_entry.dart';
-import 'package:finamp/menus/components/menuEntries/add_to_playlist_menu_entry.dart';
-import 'package:finamp/menus/components/menuEntries/instant_mix_menu_entry.dart';
-import 'package:finamp/menus/components/menuEntries/menu_entry.dart';
-import 'package:finamp/menus/components/menuEntries/mix_builder_menu_entry.dart';
-import 'package:finamp/menus/components/menuEntries/redownload_menu_entry.dart';
-import 'package:finamp/menus/components/menuEntries/restore_queue_menu_entry.dart';
-import 'package:finamp/menus/components/menuEntries/start_radio_menu_entry.dart';
-import 'package:finamp/menus/components/menuEntries/toggle_favorite_menu_entry.dart';
-import 'package:finamp/menus/components/menu_item_info_header.dart';
-import 'package:finamp/menus/components/playbackActions/playback_action_row.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/models/jellyfin_models.dart';
+import 'package:resonance/components/themed_bottom_sheet.dart';
+import 'package:resonance/menus/components/menuEntries/adaptive_download_lock_delete_menu_entry.dart';
+import 'package:resonance/menus/components/menuEntries/add_to_playlist_menu_entry.dart';
+import 'package:resonance/menus/components/menuEntries/instant_mix_menu_entry.dart';
+import 'package:resonance/menus/components/menuEntries/menu_entry.dart';
+import 'package:resonance/menus/components/menuEntries/mix_builder_menu_entry.dart';
+import 'package:resonance/menus/components/menuEntries/redownload_menu_entry.dart';
+import 'package:resonance/menus/components/menuEntries/restore_queue_menu_entry.dart';
+import 'package:resonance/menus/components/menuEntries/start_radio_menu_entry.dart';
+import 'package:resonance/menus/components/menuEntries/toggle_favorite_menu_entry.dart';
+import 'package:resonance/menus/components/menu_item_info_header.dart';
+import 'package:resonance/menus/components/playbackActions/playback_action_row.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/models/jellyfin_models.dart';
 import 'package:flutter/material.dart';
 
 import '../models/music_models.dart';

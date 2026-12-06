@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:dynamic_color/dynamic_color.dart';
-import 'package:finamp/extensions/color_extensions.dart';
-import 'package:finamp/services/album_image_provider.dart';
-import 'package:finamp/services/current_album_image_provider.dart';
-import 'package:finamp/services/finamp_settings_helper.dart';
-import 'package:finamp/services/queue_service.dart';
+import 'package:resonance/extensions/color_extensions.dart';
+import 'package:resonance/services/album_image_provider.dart';
+import 'package:resonance/services/current_album_image_provider.dart';
+import 'package:resonance/services/finamp_settings_helper.dart';
+import 'package:resonance/services/queue_service.dart';
 import 'package:flutter/material.dart' hide Image;
 import 'package:flutter_blurhash/flutter_blurhash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

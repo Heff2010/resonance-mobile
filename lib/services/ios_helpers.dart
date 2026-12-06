@@ -22,7 +22,7 @@ const _genericMediaQueries = {'music', 'some music', 'my music', 'songs', 'somet
 /// This enables voice commands like "Hey Siri, play [track/artist] on Finamp"
 /// from anywhere on iOS (phone, CarPlay, AirPods, etc.).
 class IosSiriHandler {
-  static const _siriIntentChannel = MethodChannel('com.unicornsonlsd.finamp-ios/siri_intent');
+  static const _siriIntentChannel = MethodChannel('com.heff2010.resonance/siri_intent');
 
   /// Sets up the method channel handler for Siri media intents.
   /// Should be called once during app initialization.

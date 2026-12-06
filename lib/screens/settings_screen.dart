@@ -1,25 +1,25 @@
-import 'package:finamp/components/SettingsScreen/logout_list_tile.dart';
-import 'package:finamp/components/finamp_app_bar_back_button.dart';
-import 'package:finamp/components/finamp_icon.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/menus/client_certificate_authentication_menu.dart';
-import 'package:finamp/menus/quick_connect_authorization_menu.dart';
-import 'package:finamp/menus/server_sharing_menu.dart';
-import 'package:finamp/screens/accessibility_settings_screen.dart';
-import 'package:finamp/screens/audio_service_settings_screen.dart';
-import 'package:finamp/screens/downloads_settings_screen.dart';
-import 'package:finamp/screens/home_screen_settings_screen.dart';
-import 'package:finamp/screens/interaction_settings_screen.dart';
-import 'package:finamp/screens/language_selection_screen.dart';
-import 'package:finamp/screens/layout_settings_screen.dart';
-import 'package:finamp/screens/network_settings_screen.dart';
-import 'package:finamp/screens/playback_reporting_settings_screen.dart';
-import 'package:finamp/screens/quick_settings_screen.dart';
-import 'package:finamp/screens/transcoding_settings_screen.dart';
-import 'package:finamp/screens/view_selector.dart';
-import 'package:finamp/screens/volume_normalization_settings_screen.dart';
-import 'package:finamp/services/client_certificate_installer.dart';
-import 'package:finamp/services/finamp_settings_helper.dart';
+import 'package:resonance/components/SettingsScreen/logout_list_tile.dart';
+import 'package:resonance/components/finamp_app_bar_back_button.dart';
+import 'package:resonance/components/finamp_icon.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/menus/client_certificate_authentication_menu.dart';
+import 'package:resonance/menus/quick_connect_authorization_menu.dart';
+import 'package:resonance/menus/server_sharing_menu.dart';
+import 'package:resonance/screens/accessibility_settings_screen.dart';
+import 'package:resonance/screens/audio_service_settings_screen.dart';
+import 'package:resonance/screens/downloads_settings_screen.dart';
+import 'package:resonance/screens/home_screen_settings_screen.dart';
+import 'package:resonance/screens/interaction_settings_screen.dart';
+import 'package:resonance/screens/language_selection_screen.dart';
+import 'package:resonance/screens/layout_settings_screen.dart';
+import 'package:resonance/screens/network_settings_screen.dart';
+import 'package:resonance/screens/playback_reporting_settings_screen.dart';
+import 'package:resonance/screens/quick_settings_screen.dart';
+import 'package:resonance/screens/transcoding_settings_screen.dart';
+import 'package:resonance/screens/view_selector.dart';
+import 'package:resonance/screens/volume_normalization_settings_screen.dart';
+import 'package:resonance/services/client_certificate_installer.dart';
+import 'package:resonance/services/finamp_settings_helper.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -39,9 +39,9 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
-  static const repoLink = "https://github.com/finamp-app/finamp";
-  static const releaseNotesLink = "https://github.com/finamp-app/finamp/releases";
-  static const translationsLink = "https://hosted.weblate.org/projects/finamp";
+  static const repoLink = "https://github.com/Heff2010/resonance-mobile";
+  static const releaseNotesLink = "https://github.com/Heff2010/resonance-mobile/releases";
+  static const translationsLink = "https://github.com/jmshrv/finamp"; // credit: the app this is based on
 
   @override
   Widget build(BuildContext context) {

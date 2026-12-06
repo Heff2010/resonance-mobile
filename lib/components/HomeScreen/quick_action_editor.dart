@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:finamp/components/Buttons/simple_button.dart';
+import 'package:resonance/components/Buttons/simple_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sticky_header/flutter_sticky_header.dart';

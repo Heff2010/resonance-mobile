@@ -5,16 +5,16 @@ import 'dart:math';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
-import 'package:finamp/components/global_snackbar.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/models/jellyfin_models.dart' as jellyfin_models;
-import 'package:finamp/services/current_track_metadata_provider.dart';
-import 'package:finamp/services/favorite_provider.dart';
-import 'package:finamp/services/finamp_user_helper.dart';
-import 'package:finamp/services/playback_history_service.dart';
-import 'package:finamp/services/queue_service.dart';
-import 'package:finamp/services/radio_service_helper.dart' as radio_service_helper;
+import 'package:resonance/components/global_snackbar.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/models/jellyfin_models.dart' as jellyfin_models;
+import 'package:resonance/services/current_track_metadata_provider.dart';
+import 'package:resonance/services/favorite_provider.dart';
+import 'package:resonance/services/finamp_user_helper.dart';
+import 'package:resonance/services/playback_history_service.dart';
+import 'package:resonance/services/queue_service.dart';
+import 'package:resonance/services/radio_service_helper.dart' as radio_service_helper;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -168,7 +168,7 @@ class MusicPlayerBackgroundTask extends BaseAudioHandler with SeekHandler, Queue
   final _audioFadeStepDuration = Duration(milliseconds: 50);
   late final BehaviorSubject<FadeState> fadeState;
 
-  final outputSwitcherChannel = MethodChannel('com.unicornsonlsd.finamp/output_switcher');
+  final outputSwitcherChannel = MethodChannel('com.heff2010.resonance/output_switcher');
 
   /// Some Bluetooth headsets send skip and pause/play media button events in
   /// very quick succession for a double-tap skip gesture. This guard ignores a

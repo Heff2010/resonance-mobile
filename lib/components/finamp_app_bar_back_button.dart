@@ -1,4 +1,4 @@
-import 'package:finamp/menus/components/icon_button_with_semantics.dart';
+import 'package:resonance/menus/components/icon_button_with_semantics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 

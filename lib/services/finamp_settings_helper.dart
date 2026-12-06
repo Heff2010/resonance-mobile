@@ -1,7 +1,7 @@
 import 'package:collection/collection.dart';
-import 'package:finamp/components/confirmation_prompt_dialog.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/services/finamp_user_helper.dart';
+import 'package:resonance/components/confirmation_prompt_dialog.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/services/finamp_user_helper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

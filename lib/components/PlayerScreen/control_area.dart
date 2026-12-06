@@ -1,8 +1,8 @@
-import 'package:finamp/components/Shortcuts/global_shortcut_manager.dart';
-import 'package:finamp/components/Shortcuts/music_control_shortcuts.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/screens/player_screen.dart';
-import 'package:finamp/utils/platform_helper.dart';
+import 'package:resonance/components/Shortcuts/global_shortcut_manager.dart';
+import 'package:resonance/components/Shortcuts/music_control_shortcuts.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/screens/player_screen.dart';
+import 'package:resonance/utils/platform_helper.dart';
 import 'package:flutter/material.dart';
 
 import 'feature_chips.dart';

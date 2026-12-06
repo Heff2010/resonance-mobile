@@ -1,5 +1,5 @@
-import 'package:finamp/components/Buttons/simple_button.dart';
-import 'package:finamp/l10n/app_localizations.dart';
+import 'package:resonance/components/Buttons/simple_button.dart';
+import 'package:resonance/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';

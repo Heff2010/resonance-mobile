@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
-import 'package:finamp/services/finamp_user_helper.dart';
-import 'package:finamp/screens/login_screen.dart';
-import 'package:finamp/screens/music_screen.dart';
-import 'package:finamp/screens/view_selector.dart';
+import 'package:resonance/services/finamp_user_helper.dart';
+import 'package:resonance/screens/login_screen.dart';
+import 'package:resonance/screens/music_screen.dart';
+import 'package:resonance/screens/view_selector.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});

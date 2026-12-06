@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:finamp/components/LoginScreen/login_server_selection_page.dart';
-import 'package:finamp/models/jellyfin_models.dart';
-import 'package:finamp/screens/view_selector.dart';
-import 'package:finamp/services/client_certificate_installer.dart';
-import 'package:finamp/services/jellyfin_api_helper.dart';
-import 'package:finamp/services/server_client_discovery_service.dart';
+import 'package:resonance/components/LoginScreen/login_server_selection_page.dart';
+import 'package:resonance/models/jellyfin_models.dart';
+import 'package:resonance/screens/view_selector.dart';
+import 'package:resonance/services/client_certificate_installer.dart';
+import 'package:resonance/services/jellyfin_api_helper.dart';
+import 'package:resonance/services/server_client_discovery_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get_it/get_it.dart';

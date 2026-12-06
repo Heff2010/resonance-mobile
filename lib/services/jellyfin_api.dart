@@ -3,8 +3,8 @@ import 'dart:io' show HttpClient, Platform;
 
 import 'package:chopper/chopper.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/services/http_aggregate_logging_interceptor.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/services/http_aggregate_logging_interceptor.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/io_client.dart' as http;

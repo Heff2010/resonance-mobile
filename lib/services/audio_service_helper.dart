@@ -1,10 +1,10 @@
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:finamp/components/global_snackbar.dart';
-import 'package:finamp/extensions/localizations.dart';
-import 'package:finamp/models/jellyfin_models.dart';
-import 'package:finamp/services/radio_service_helper.dart';
+import 'package:resonance/components/global_snackbar.dart';
+import 'package:resonance/extensions/localizations.dart';
+import 'package:resonance/models/jellyfin_models.dart';
+import 'package:resonance/services/radio_service_helper.dart';
 import 'package:get_it/get_it.dart';
 import 'package:logging/logging.dart';
 

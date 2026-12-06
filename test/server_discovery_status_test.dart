@@ -1,5 +1,5 @@
-import 'package:finamp/components/LoginScreen/server_discovery_status.dart';
-import 'package:finamp/l10n/app_localizations.dart';
+import 'package:resonance/components/LoginScreen/server_discovery_status.dart';
+import 'package:resonance/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

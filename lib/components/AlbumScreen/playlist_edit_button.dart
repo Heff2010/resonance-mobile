@@ -1,8 +1,8 @@
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/models/jellyfin_models.dart';
-import 'package:finamp/screens/playlist_edit_screen.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/models/jellyfin_models.dart';
+import 'package:resonance/screens/playlist_edit_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:finamp/l10n/app_localizations.dart';
+import 'package:resonance/l10n/app_localizations.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 class PlaylistEditButton extends StatelessWidget {

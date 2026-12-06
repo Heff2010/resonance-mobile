@@ -1,6 +1,6 @@
-import 'package:finamp/services/music_player_background_task.dart';
-import 'package:finamp/services/queue_service.dart';
-import 'package:finamp/l10n/app_localizations.dart';
+import 'package:resonance/services/music_player_background_task.dart';
+import 'package:resonance/services/queue_service.dart';
+import 'package:resonance/l10n/app_localizations.dart';
 import 'package:get_it/get_it.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

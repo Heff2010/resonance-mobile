@@ -1,8 +1,8 @@
-import 'package:finamp/screens/network_settings_screen.dart';
-import 'package:finamp/screens/settings_screen.dart';
-import 'package:finamp/screens/tabs_settings_screen.dart';
-import 'package:finamp/screens/transcoding_settings_screen.dart';
-import 'package:finamp/services/finamp_settings_helper.dart';
+import 'package:resonance/screens/network_settings_screen.dart';
+import 'package:resonance/screens/settings_screen.dart';
+import 'package:resonance/screens/tabs_settings_screen.dart';
+import 'package:resonance/screens/transcoding_settings_screen.dart';
+import 'package:resonance/services/finamp_settings_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';

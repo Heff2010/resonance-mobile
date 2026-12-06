@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:finamp/components/Buttons/cta_medium.dart';
-import 'package:finamp/components/HomeScreen/home_section_editor.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/models/jellyfin_models.dart';
-import 'package:finamp/screens/home_screen_settings_screen.dart';
-import 'package:finamp/services/finamp_settings_helper.dart';
-import 'package:finamp/services/music_providers.dart';
+import 'package:resonance/components/Buttons/cta_medium.dart';
+import 'package:resonance/components/HomeScreen/home_section_editor.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/models/jellyfin_models.dart';
+import 'package:resonance/screens/home_screen_settings_screen.dart';
+import 'package:resonance/services/finamp_settings_helper.dart';
+import 'package:resonance/services/music_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

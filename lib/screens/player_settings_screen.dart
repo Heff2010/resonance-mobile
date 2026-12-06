@@ -1,7 +1,7 @@
 import 'package:collection/collection.dart';
-import 'package:finamp/components/finamp_app_bar_back_button.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/screens/customization_settings_screen.dart';
+import 'package:resonance/components/finamp_app_bar_back_button.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/screens/customization_settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

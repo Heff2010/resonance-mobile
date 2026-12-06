@@ -1,8 +1,8 @@
-import 'package:finamp/components/delete_prompts.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/menus/components/menuEntries/redownload_menu_entry.dart';
-import 'package:finamp/models/jellyfin_models.dart';
-import 'package:finamp/services/finamp_settings_helper.dart';
+import 'package:resonance/components/delete_prompts.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/menus/components/menuEntries/redownload_menu_entry.dart';
+import 'package:resonance/models/jellyfin_models.dart';
+import 'package:resonance/services/finamp_settings_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';

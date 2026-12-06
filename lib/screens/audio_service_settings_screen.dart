@@ -1,14 +1,14 @@
 import 'dart:io';
 
-import 'package:finamp/components/AudioServiceSettingsScreen/buffer_duration_list_tile.dart';
-import 'package:finamp/components/AudioServiceSettingsScreen/load_queue_on_startup_selector.dart';
-import 'package:finamp/components/AudioServiceSettingsScreen/stop_foreground_selector.dart';
-import 'package:finamp/components/AudioServiceSettingsScreen/track_shuffle_item_count_editor.dart';
-import 'package:finamp/components/finamp_app_bar_back_button.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/services/finamp_settings_helper.dart';
-import 'package:finamp/services/music_player_background_task.dart';
+import 'package:resonance/components/AudioServiceSettingsScreen/buffer_duration_list_tile.dart';
+import 'package:resonance/components/AudioServiceSettingsScreen/load_queue_on_startup_selector.dart';
+import 'package:resonance/components/AudioServiceSettingsScreen/stop_foreground_selector.dart';
+import 'package:resonance/components/AudioServiceSettingsScreen/track_shuffle_item_count_editor.dart';
+import 'package:resonance/components/finamp_app_bar_back_button.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/services/finamp_settings_helper.dart';
+import 'package:resonance/services/music_player_background_task.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

@@ -1,6 +1,6 @@
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/services/datetime_helper.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/services/datetime_helper.dart';
 import 'package:flutter/material.dart';
 
 import '../models/jellyfin_models.dart';

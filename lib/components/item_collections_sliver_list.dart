@@ -1,8 +1,8 @@
-import 'package:finamp/components/AlbumScreen/track_list_tile.dart';
-import 'package:finamp/components/MusicScreen/item_wrapper.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/models/jellyfin_models.dart';
-import 'package:finamp/services/finamp_settings_helper.dart';
+import 'package:resonance/components/AlbumScreen/track_list_tile.dart';
+import 'package:resonance/components/MusicScreen/item_wrapper.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/models/jellyfin_models.dart';
+import 'package:resonance/services/finamp_settings_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:finamp/components/MusicScreen/sort_and_filter_row.dart';
+import 'package:resonance/components/MusicScreen/sort_and_filter_row.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_ce/hive.dart';

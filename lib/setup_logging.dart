@@ -1,6 +1,6 @@
-import 'package:finamp/components/global_snackbar.dart';
-import 'package:finamp/services/censored_log.dart';
-import 'package:finamp/services/finamp_settings_helper.dart';
+import 'package:resonance/components/global_snackbar.dart';
+import 'package:resonance/services/censored_log.dart';
+import 'package:resonance/services/finamp_settings_helper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:logging/logging.dart';

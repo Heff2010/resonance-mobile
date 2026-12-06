@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:file/file.dart' as cache;
 import 'package:file/local.dart';
-import 'package:finamp/services/finamp_user_helper.dart';
-import 'package:finamp/services/theme_provider.dart';
+import 'package:resonance/services/finamp_user_helper.dart';
+import 'package:resonance/services/theme_provider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';

@@ -1,1 +1,0 @@
-En musikspelare med öppen källkod gjord för Jellyfin

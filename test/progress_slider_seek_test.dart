@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
-import 'package:finamp/components/PlayerScreen/progress_slider.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/services/music_player_background_task.dart';
+import 'package:resonance/components/PlayerScreen/progress_slider.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/services/music_player_background_task.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';

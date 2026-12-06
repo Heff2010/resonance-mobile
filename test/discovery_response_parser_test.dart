@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:finamp/services/discovery_response_parser.dart';
+import 'package:resonance/services/discovery_response_parser.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

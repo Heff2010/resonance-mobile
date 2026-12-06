@@ -1,6 +1,6 @@
 import 'package:collection/collection.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/services/item_by_id_provider.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/services/item_by_id_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_it/get_it.dart';
 import 'package:logging/logging.dart';

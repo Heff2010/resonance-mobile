@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:finamp/l10n/app_localizations.dart';
+import 'package:resonance/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Gives a useful next step without treating missing UDP replies as proof that

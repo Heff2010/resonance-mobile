@@ -1,6 +1,6 @@
-import 'package:finamp/components/PlayerScreen/player_split_screen_scaffold.dart';
-import 'package:finamp/components/global_snackbar.dart';
-import 'package:finamp/screens/player_screen.dart';
+import 'package:resonance/components/PlayerScreen/player_split_screen_scaffold.dart';
+import 'package:resonance/components/global_snackbar.dart';
+import 'package:resonance/screens/player_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

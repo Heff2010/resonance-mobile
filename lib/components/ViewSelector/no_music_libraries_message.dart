@@ -1,9 +1,9 @@
 import 'package:balanced_text/balanced_text.dart';
-import 'package:finamp/components/Buttons/simple_button.dart';
-import 'package:finamp/components/LogsScreen/export_logs_button.dart';
-import 'package:finamp/components/LogsScreen/share_logs_button.dart';
-import 'package:finamp/components/SettingsScreen/logout_list_tile.dart';
-import 'package:finamp/extensions/localizations.dart';
+import 'package:resonance/components/Buttons/simple_button.dart';
+import 'package:resonance/components/LogsScreen/export_logs_button.dart';
+import 'package:resonance/components/LogsScreen/share_logs_button.dart';
+import 'package:resonance/components/SettingsScreen/logout_list_tile.dart';
+import 'package:resonance/extensions/localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 

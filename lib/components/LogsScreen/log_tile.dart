@@ -1,7 +1,7 @@
 import 'package:clipboard/clipboard.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/services/censored_log.dart';
-import 'package:finamp/services/contains_login.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/services/censored_log.dart';
+import 'package:resonance/services/contains_login.dart';
 import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 

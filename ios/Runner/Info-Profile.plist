@@ -7,7 +7,7 @@
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>
-		<string>Finamp</string>
+		<string>Resonance</string>
 		<key>CFBundleExecutable</key>
 		<string>$(EXECUTABLE_NAME)</string>
 		<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 		<key>CFBundleInfoDictionaryVersion</key>
 		<string>6.0</string>
 		<key>CFBundleName</key>
-		<string>finamp</string>
+		<string>resonance</string>
 		<key>CFBundlePackageType</key>
 		<string>APPL</string>
 		<key>CFBundleShortVersionString</key>
@@ -28,10 +28,10 @@
 				<key>CFBundleTypeRole</key>
 				<string>Editor</string>
 				<key>CFBundleURLName</key>
-				<string>com.unicornsonlsd.finamp-ios</string>
+				<string>com.heff2010.resonance</string>
 				<key>CFBundleURLSchemes</key>
 				<array>
-					<string>finamp</string>
+					<string>resonance</string>
 				</array>
 			</dict>
 		</array>
@@ -51,7 +51,7 @@
 			<true/>
 		</dict>
 		<key>NSAppleMusicUsageDescription</key>
-		<string>Finamp can use your media library to store downloaded songs. If you don't want this, Finamp can also download songs to the app's internal directory, which doesn't use any permissions.</string>
+		<string>Resonance can use your media library to store downloaded songs. If you don't want this, Resonance can also download songs to the app's internal directory, which doesn't use any permissions.</string>
 		<key>NSBonjourServices</key>
 		<array>
 			<string>_dartobservatory._tcp</string>
@@ -59,43 +59,20 @@
 		<key>NSLocalNetworkUsageDescription</key>
 		<string>Required for debugging</string>
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>I don't know why this permission is being requested, you should probably deny it. If you can, create a GitHub issue with a screenshot of this message.</string>
-		<key>NSSiriUsageDescription</key>
-		<string>Finamp uses Siri to play music via voice commands like "Play [track/artist] on Finamp".</string>
-		<key>INIntentsSupported</key>
-		<array>
-			<string>INPlayMediaIntent</string>
-			<string>INSearchForMediaIntent</string>
-		</array>
-		<key>INSupportedMediaCategories</key>
-		<array>
-			<string>INMediaCategoryGeneral</string>
-			<string>INMediaCategoryMusic</string>
-		</array>
+		<string>Resonance doesn't need this. You can deny it.</string>
 		<key>UIApplicationSceneManifest</key>
 		<dict>
 			<key>UIApplicationSupportsMultipleScenes</key>
 			<false/>
 			<key>UISceneConfigurations</key>
 			<dict>
-				<key>CPTemplateApplicationSceneSessionRoleApplication</key>
-				<array>
-					<dict>
-						<key>UISceneConfigurationName</key>
-						<string>CarPlay Configuration</string>
-						<key>UISceneClassName</key>
-						<string>CPTemplateApplicationScene</string>
-						<key>UISceneDelegateClassName</key>
-						<string>flutter_carplay.FlutterCarPlaySceneDelegate</string>
-					</dict>
-				</array>
 				<key>UIWindowSceneSessionRoleApplication</key>
 				<array>
 					<dict>
-						<key>UISceneConfigurationName</key>
-						<string>Default Configuration</string>
 						<key>UISceneClassName</key>
 						<string>UIWindowScene</string>
+						<key>UISceneConfigurationName</key>
+						<string>Default Configuration</string>
 						<key>UISceneDelegateClassName</key>
 						<string>SceneDelegate</string>
 						<key>UISceneStoryboardFile</key>
@@ -116,6 +93,8 @@
 		<string>LaunchScreen</string>
 		<key>UIMainStoryboardFile</key>
 		<string>Main</string>
+		<key>UIStatusBarHidden</key>
+		<false/>
 		<key>UISupportedInterfaceOrientations</key>
 		<array>
 			<string>UIInterfaceOrientationPortrait</string>
@@ -130,8 +109,6 @@
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
 		<key>UIViewControllerBasedStatusBarAppearance</key>
-		<false/>
-		<key>UIStatusBarHidden</key>
 		<false/>
 	</dict>
 </plist>

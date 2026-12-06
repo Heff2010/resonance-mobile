@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
-import 'package:finamp/extensions/list.dart';
-import 'package:finamp/models/music_models.dart';
-import 'package:finamp/services/artist_content_provider.dart';
-import 'package:finamp/services/finamp_user_helper.dart';
+import 'package:resonance/extensions/list.dart';
+import 'package:resonance/models/music_models.dart';
+import 'package:resonance/services/artist_content_provider.dart';
+import 'package:resonance/services/finamp_user_helper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_it/get_it.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';

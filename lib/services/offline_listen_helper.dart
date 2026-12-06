@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:audio_service/audio_service.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/services/finamp_settings_helper.dart';
-import 'package:finamp/services/finamp_user_helper.dart';
-import 'package:finamp/services/jellyfin_api.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/services/finamp_settings_helper.dart';
+import 'package:resonance/services/finamp_user_helper.dart';
+import 'package:resonance/services/jellyfin_api.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:logging/logging.dart';

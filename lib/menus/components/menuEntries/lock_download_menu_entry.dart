@@ -1,9 +1,9 @@
-import 'package:finamp/components/AlbumScreen/download_dialog.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/menus/components/menuEntries/download_action_menu_entry.dart';
-import 'package:finamp/menus/components/menuEntries/menu_entry.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/services/downloads_service.dart';
+import 'package:resonance/components/AlbumScreen/download_dialog.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/menus/components/menuEntries/download_action_menu_entry.dart';
+import 'package:resonance/menus/components/menuEntries/menu_entry.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/services/downloads_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_it/get_it.dart';

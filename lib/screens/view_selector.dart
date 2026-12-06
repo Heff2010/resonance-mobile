@@ -1,9 +1,9 @@
-import 'package:finamp/components/finamp_app_bar_back_button.dart';
-import 'package:finamp/screens/music_screen.dart';
+import 'package:resonance/components/finamp_app_bar_back_button.dart';
+import 'package:resonance/screens/music_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/screens/splash_screen.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/screens/splash_screen.dart';
 import '../components/ViewSelector/no_music_libraries_message.dart';
 import '../components/global_snackbar.dart';
 import '../models/jellyfin_models.dart';

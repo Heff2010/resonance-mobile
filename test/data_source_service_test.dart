@@ -2,11 +2,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:audio_service/audio_service.dart';
-import 'package:finamp/hive_registrar.g.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/models/locale_adapter.dart';
-import 'package:finamp/models/theme_mode_adapter.dart';
-import 'package:finamp/services/data_source_service.dart';
+import 'package:resonance/hive_registrar.g.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/models/locale_adapter.dart';
+import 'package:resonance/models/theme_mode_adapter.dart';
+import 'package:resonance/services/data_source_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 

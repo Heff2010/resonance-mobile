@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:finamp/components/favorite_button.dart';
-import 'package:finamp/menus/track_menu.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/services/audio_service_helper.dart';
+import 'package:resonance/components/favorite_button.dart';
+import 'package:resonance/menus/track_menu.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/services/audio_service_helper.dart';
 import 'package:flutter/material.dart' hide ReorderableList;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

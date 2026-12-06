@@ -1,7 +1,7 @@
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/menus/components/menuEntries/menu_entry.dart';
-import 'package:finamp/screens/lyrics_screen.dart';
-import 'package:finamp/services/current_track_metadata_provider.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/menus/components/menuEntries/menu_entry.dart';
+import 'package:resonance/screens/lyrics_screen.dart';
+import 'package:resonance/services/current_track_metadata_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';

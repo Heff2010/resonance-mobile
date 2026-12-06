@@ -1,15 +1,15 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:finamp/components/finamp_app_bar_back_button.dart';
+import 'package:resonance/components/finamp_app_bar_back_button.dart';
 import 'package:path/path.dart' as path_helper;
 import 'package:provider/provider.dart';
 import 'package:uuid/v4.dart';
-import 'package:finamp/components/AddDownloadLocationScreen/app_directory_location_form.dart';
-import 'package:finamp/components/AddDownloadLocationScreen/custom_download_location_form.dart';
-import 'package:finamp/models/finamp_models.dart';
-import 'package:finamp/services/finamp_settings_helper.dart';
-import 'package:finamp/l10n/app_localizations.dart';
+import 'package:resonance/components/AddDownloadLocationScreen/app_directory_location_form.dart';
+import 'package:resonance/components/AddDownloadLocationScreen/custom_download_location_form.dart';
+import 'package:resonance/models/finamp_models.dart';
+import 'package:resonance/services/finamp_settings_helper.dart';
+import 'package:resonance/l10n/app_localizations.dart';
 
 class AddDownloadLocationScreen extends StatefulWidget {
   const AddDownloadLocationScreen({super.key});

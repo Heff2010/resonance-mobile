@@ -1,5 +1,5 @@
-name: finamp
-description: An open source Jellyfin music player
+name: resonance
+description: Resonance, a music-first Jellyfin player (EXPERIMENTAL). Based on Finamp.
 
 # The following line prevents the package from being accidentally published to
 # pub.dev using `pub publish`. This is preferred for private packages.
@@ -15,7 +15,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.1.0+204
+version: 0.1.0+1
 
 environment:
   sdk: ^3.9.0
@@ -205,7 +205,6 @@ dev_dependencies:
       url: https://github.com/callumw-k/isar.git
       ref: f070a067378c215b9212a2a22ea593293671c9c9
       path: packages/isar_generator
-  msix: ^3.16.9
 
 dependency_overrides:
   # force isar_generator community fork to accept baseline isar.
@@ -284,37 +283,6 @@ flutter_launcher_icons:
   ios: true
   image_path: "assets/icon/icon_combined.png"
   adaptive_icon_foreground: "assets/icon/icon_foreground.png"
-  adaptive_icon_background: "#000B25"
+  adaptive_icon_background: "#161618"
   remove_alpha_ios: true
-  macos:
-    generate: true
-    image_path: "assets/icon/icon_combined_macos.png"
 
-msix_config:
-  display_name: Finamp
-  publisher_display_name: Finamp
-  identity_name: com.unicornsonlsd.finamp
-  # Releases uploaded to the Microsoft Store have to end in .0
-  # since the revision field is reserved for store-internal use
-  # so we cannot distribute beta versions via the store
-  # We must also use the previous stable version as the base
-  # and then append the beta version
-  # because packages can only be updated to higher versions
-  # and we want to reserve the .0 revision as the stable version
-  msix_version: 1.0.3.1
-  logo_path: ./images/finamp_cropped.png
-  trim_logo: false # don't force logo to be square, it will be stretched
-  # backgroundMediaPlayback prevents apps from getting muted or killed when being in the background (won't build if included at the moment)
-  # internetClient is used to allow access to remote Jellyfin servers through the internet
-  # privateNetworkClientServer is used for local network access, so that Jellyfin servers on the local network can be discovered
-  # musicLibrary is used to get access to the local and nextwork-based music directories (e.g. to store downloads there)
-  # globalMediaControl is used to get full access to the playback sessions (won't build if included at the moment)
-  # more info: https://learn.microsoft.com/en-us/windows/uwp/packaging/app-capability-declarations
-  # capabilities: backgroundMediaPlayback,internetClient,musicLibrary,privateNetworkClientServer,globalMediaControl
-  capabilities: internetClient,musicLibrary,privateNetworkClientServer
-  enable_at_startup: false
-  certificate_path: ./windows/runner/resources/FINAMP_MSIX_LOCAL_CERTIFICATE_NEW.pfx
-  certificate_password: finamp
-  # Building during msix:create is currently bugged, so build manually beforehand.
-  build_windows: false
-  protocol_activation: finamp # the protocols to activate the app

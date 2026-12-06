@@ -1,4 +1,4 @@
-import 'package:finamp/components/HomeScreen/quick_action_layout.dart';
+import 'package:resonance/components/HomeScreen/quick_action_layout.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

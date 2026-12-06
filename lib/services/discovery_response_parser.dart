@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:finamp/models/jellyfin_models.dart';
+import 'package:resonance/models/jellyfin_models.dart';
 
 /// Discovery uses unauthenticated UDP, so unrelated or incomplete datagrams
 /// must not escape into the asynchronous socket listener as exceptions.

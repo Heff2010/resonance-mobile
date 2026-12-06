@@ -1,6 +1,6 @@
-import 'package:finamp/services/offline_listen_helper.dart';
+import 'package:resonance/services/offline_listen_helper.dart';
 import 'package:flutter/material.dart';
-import 'package:finamp/l10n/app_localizations.dart';
+import 'package:resonance/l10n/app_localizations.dart';
 import 'package:get_it/get_it.dart';
 
 class ShareOfflineListensButton extends StatelessWidget {

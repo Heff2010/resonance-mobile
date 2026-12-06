@@ -1,15 +1,15 @@
 import 'dart:async';
 
-import 'package:finamp/components/PlayerScreen/player_buttons_loop_mode.dart';
-import 'package:finamp/components/PlayerScreen/player_buttons_playback_order.dart';
-import 'package:finamp/components/Shortcuts/global_shortcut_manager.dart';
-import 'package:finamp/components/Shortcuts/music_control_shortcuts.dart';
-import 'package:finamp/components/audio_fade_progress_visualizer_container.dart';
-import 'package:finamp/l10n/app_localizations.dart';
-import 'package:finamp/screens/player_screen.dart';
-import 'package:finamp/services/feedback_helper.dart';
-import 'package:finamp/utils/locale_helper.dart';
-import 'package:finamp/utils/platform_helper.dart';
+import 'package:resonance/components/PlayerScreen/player_buttons_loop_mode.dart';
+import 'package:resonance/components/PlayerScreen/player_buttons_playback_order.dart';
+import 'package:resonance/components/Shortcuts/global_shortcut_manager.dart';
+import 'package:resonance/components/Shortcuts/music_control_shortcuts.dart';
+import 'package:resonance/components/audio_fade_progress_visualizer_container.dart';
+import 'package:resonance/l10n/app_localizations.dart';
+import 'package:resonance/screens/player_screen.dart';
+import 'package:resonance/services/feedback_helper.dart';
+import 'package:resonance/utils/locale_helper.dart';
+import 'package:resonance/utils/platform_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
