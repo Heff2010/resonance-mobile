@@ -15,7 +15,6 @@ class AccentColorSelector extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final useSystemAccent = ref.watch(finampSettingsProvider.useSystemAccentColor);
     final color = ref.watch(finampSettingsProvider.accentColor);
-    final isSet = color != null;
 
     return ListTile(
       enabled: !useSystemAccent,
@@ -42,7 +41,7 @@ class AccentColorSelector extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              color?.toHex() ?? AppLocalizations.of(context)!.defaultWord,
+              accentFor(color)?.name ?? color!.toHex(),
               style: TextStyle(
                 // fontStyle: FontStyle.italic,
                 fontWeight: FontWeight.w400,
@@ -55,12 +54,7 @@ class AccentColorSelector extends ConsumerWidget {
               width: 56,
               height: 32,
               margin: EdgeInsets.fromLTRB(0, 0, 2, 0),
-              decoration: BoxDecoration(
-                color: color ?? Colors.transparent,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: isSet ? Colors.transparent : Theme.of(context).colorScheme.outline, width: 2),
-              ),
-              child: !isSet ? Icon(Icons.color_lens_outlined, size: 24) : null,
+              decoration: BoxDecoration(color: color ?? defaultAccent, borderRadius: BorderRadius.circular(16)),
             ),
           ],
         ),
@@ -134,25 +128,48 @@ class _AccentColorPopupState extends ConsumerState<AccentColorPopup> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                TextField(
-                  controller: controller,
-                  decoration: InputDecoration(
-                    filled: true,
-                    labelText: AppLocalizations.of(context)!.colorCode,
-                    hintText: AppLocalizations.of(context)!.colorCodeHint,
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                    contentPadding: EdgeInsets.symmetric(vertical: 16, horizontal: 20),
-                  ),
-                  onChanged: updatePreview,
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    for (final accent in resonanceAccents)
+                      _AccentSwatch(
+                        accent: accent,
+                        selected: (previewColor ?? defaultAccent).toARGB32() == accent.color.toARGB32(),
+                        onTap: () => changeColor(accent.color),
+                      ),
+                  ],
                 ),
-                ColorPicker(
-                  onColorChanged: changeColor,
-                  color: previewColor ?? Theme.of(context).colorScheme.primary,
-                  pickersEnabled: {
-                    ColorPickerType.wheel: true,
-                    ColorPickerType.primary: false,
-                    ColorPickerType.accent: false,
-                  },
+                SizedBox(height: 8),
+                Material(
+                  type: MaterialType.transparency,
+                  child: ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    title: Text(AppLocalizations.of(context)!.customAccentColor),
+                    children: [
+                      TextField(
+                        controller: controller,
+                        decoration: InputDecoration(
+                          filled: true,
+                          labelText: AppLocalizations.of(context)!.colorCode,
+                          hintText: AppLocalizations.of(context)!.colorCodeHint,
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          contentPadding: EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+                        ),
+                        onChanged: updatePreview,
+                      ),
+                      ColorPicker(
+                        onColorChanged: changeColor,
+                        color: previewColor ?? Theme.of(context).colorScheme.primary,
+                        pickersEnabled: {
+                          ColorPickerType.wheel: true,
+                          ColorPickerType.primary: false,
+                          ColorPickerType.accent: false,
+                        },
+                      ),
+                    ],
+                  ),
                 ),
                 SizedBox(
                   width: double.infinity,
@@ -184,6 +201,51 @@ class _AccentColorPopupState extends ConsumerState<AccentColorPopup> {
               ],
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AccentSwatch extends StatelessWidget {
+  const _AccentSwatch({required this.accent, required this.selected, required this.onTap});
+
+  final ResonanceAccent accent;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: accent.name,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: SizedBox(
+          width: 60,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 150),
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: accent.color,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: selected ? Theme.of(context).colorScheme.onSurface : Colors.transparent,
+                    width: 3,
+                  ),
+                ),
+                child: selected ? Icon(Icons.check, color: accent.ink, size: 22) : null,
+              ),
+              const SizedBox(height: 4),
+              Text(accent.name, style: Theme.of(context).textTheme.labelSmall, overflow: TextOverflow.ellipsis),
+            ],
+          ),
         ),
       ),
     );

@@ -18,6 +18,7 @@ import 'package:resonance/services/queue_service.dart';
 import 'package:resonance/services/theme_provider.dart';
 import 'package:resonance/services/widget_bindings_observer_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:resonance/screens/resonance_shell.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_it/get_it.dart';
@@ -35,7 +36,11 @@ import 'PlayerScreen/player_split_screen_scaffold.dart';
 import 'album_image.dart';
 
 class NowPlayingBar extends ConsumerWidget {
-  const NowPlayingBar({super.key});
+  const NowPlayingBar({super.key, this.inShell = false});
+
+  /// True for the one bar the tab shell draws above the bottom tabs. Screens
+  /// inside a tab hide their own bar, so there is only ever one.
+  final bool inShell;
 
   static const horizontalPadding = 8.0;
   static const albumImageSize = 64.0;
@@ -521,6 +526,9 @@ class NowPlayingBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final queueService = GetIt.instance<QueueService>();
+    if (!inShell && ResonanceShellScope.isInside(context)) {
+      return const SizedBox.shrink();
+    }
 
     return Hero(
       tag: "nowplaying",
@@ -529,6 +537,7 @@ class NowPlayingBar extends ConsumerWidget {
         // The now playing bar must be enclosed in a SafeArea at all times so that the enclosing scaffold properly adds
         // bottom padding, even if the now playing bar itself is empty.
         child: SafeArea(
+          bottom: !inShell,
           // use consumer to obtain ref of correct (player screen theme) ProviderContainer
           child: Consumer(
             builder: (context, ref, child) {

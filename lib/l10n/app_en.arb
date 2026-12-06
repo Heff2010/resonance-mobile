@@ -557,11 +557,15 @@
     "system": "Follow system",
     "light": "Light",
     "dark": "Dark",
-    "accentColor": "Accent Color",
+    "accentColor": "Accent colour",
     "@accentColor": {
         "description": "Title of the accent color setting"
     },
-    "accentColorTitle": "Pick an Accent Color",
+    "customAccentColor": "Custom colour",
+    "@customAccentColor": {
+        "description": "Expandable section in the accent picker for choosing any colour"
+    },
+    "accentColorTitle": "Pick an accent",
     "@accentColorTitle": {
         "description": "Title for the accent color picker sheet"
     },
@@ -573,11 +577,11 @@
     "@systemAccentColorHasPriorityInfo": {
         "description": "Text under the AccentColorTitle which is only visible when the system color is enabled since the system color will be prioritized over custom accent color"
     },
-    "amoledTheme": "Use AMOLED Theme",
+    "amoledTheme": "Black background",
     "@amoledTheme": {
         "description": "Toggles the dark color scheme between dark gray and pure black."
     },
-    "amoledThemeSubtitle": "Replaces the dark color scheme with a pure black theme.",
+    "amoledThemeSubtitle": "Pure black instead of dark grey in the dark theme. Saves battery on OLED screens.",
     "useMonochromeIcon": "Use Monochrome Logo",
     "@useMonochromeIcon": {
         "description": "Toggles the Resonance icon between classic and it being monochromic. This does not change the outside-app-icon"
@@ -587,7 +591,7 @@
         "description": "Subtitle for the toggle that switches the Resonance icon between classic and it being monochromic."
     },
     "defaultWord": "Default",
-    "useDefaultButton": "Reset to Default Accent Color",
+    "useDefaultButton": "Back to Amber",
     "colorCode": "Color Code (Hex)",
     "@colorCode": {
         "description": "Label for a text field where the user can manually enter a color in hexadecimal format"

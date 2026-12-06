@@ -13,14 +13,13 @@ import 'package:resonance/screens/lyrics_settings_screen.dart';
 import 'package:resonance/screens/player_settings_screen.dart';
 import 'package:resonance/utils/platform_helper.dart';
 import 'package:flutter/material.dart';
+import 'package:resonance/components/LayoutSettingsScreen/resonance_theme_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../components/LayoutSettingsScreen/accent_color_selector.dart';
-import '../components/LayoutSettingsScreen/amoled_theme.dart';
 import '../components/LayoutSettingsScreen/show_artist_chip_image_toggle.dart';
 import '../components/LayoutSettingsScreen/show_text_on_grid_view_selector.dart';
-import '../components/LayoutSettingsScreen/theme_selector.dart';
 import '../components/LayoutSettingsScreen/use_cover_as_background_toggle.dart';
 import '../components/finamp_app_bar_back_button.dart';
 import '../extensions/localizations.dart';
@@ -85,11 +84,10 @@ class _LayoutSettingsScreenState extends ConsumerState<LayoutSettingsScreen> {
             onTap: () => Navigator.of(context).pushNamed(TabsSettingsScreen.routeName),
           ),
           const Divider(),
-          const ThemeSelector(),
-          const AmoledTheme(),
-          const UseMonochromeIcon(),
+          const ResonanceThemePicker(),
           const AccentColorSelector(),
           const AutomaticAccentColorSelector(),
+          const UseMonochromeIcon(),
           const Divider(),
           const ContentViewTypeDropdownListTile(),
           if (watchDropdownContentViewType(ref) == DropdownContentViewType.custom)

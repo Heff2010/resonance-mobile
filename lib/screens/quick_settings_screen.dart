@@ -46,7 +46,7 @@ class QuickSettingsScreen extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.settings),
               title: Text(context.l10n.quickSettingsAllSettingsLink),
-              onTap: () => Navigator.of(context).pushNamed(SettingsScreen.routeName),
+              onTap: () => Navigator.of(context, rootNavigator: true).pushNamed(SettingsScreen.routeName),
             ),
           ListTile(
             leading: const Icon(TablerIcons.accessible),

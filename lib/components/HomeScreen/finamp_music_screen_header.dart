@@ -310,7 +310,7 @@ class FinampMusicScreenHeader extends ConsumerWidget implements PreferredSizeWid
                           label: context.l10n.settings,
                           icon: TablerIcons.settings,
                           iconSize: 28.0,
-                          onPressed: () => Navigator.pushNamed(context, SettingsScreen.routeName),
+                          onPressed: () => Navigator.of(context, rootNavigator: true).pushNamed(SettingsScreen.routeName),
                         )
                       : SizedBox.shrink(),
                 ),
@@ -323,7 +323,7 @@ class FinampMusicScreenHeader extends ConsumerWidget implements PreferredSizeWid
                     onLongPress: singleTabConfig != null
                         ? null
                         : () {
-                            Navigator.pushNamed(context, SettingsScreen.routeName);
+                            Navigator.of(context, rootNavigator: true).pushNamed(SettingsScreen.routeName);
                           },
                   ),
               ],
@@ -337,7 +337,7 @@ class FinampMusicScreenHeader extends ConsumerWidget implements PreferredSizeWid
               color: ColorScheme.of(context).primaryContainer,
               child: InkWell(
                 onTap: () {
-                  Navigator.of(context).pushNamed(QuickSettingsScreen.routeName);
+                  Navigator.of(context, rootNavigator: true).pushNamed(QuickSettingsScreen.routeName);
                   // Permanently hide quick settings banner if it is clicked once
                   FinampSetters.setShowQuickActionsBanner(false);
                 },

@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:io';
 
 import 'package:resonance/components/HomeScreen/finamp_music_screen_header.dart';
@@ -29,7 +30,20 @@ import '../models/jellyfin_models.dart';
 final _musicScreenLogger = Logger("MusicScreen");
 
 class MusicScreen extends ConsumerStatefulWidget {
-  const MusicScreen({super.key, this.singleTabConfig, this.initialTab, this.allowFilters});
+  const MusicScreen({
+    super.key,
+    this.singleTabConfig,
+    this.initialTab,
+    this.allowFilters,
+    this.hideHomeTab = false,
+    this.searchMode = false,
+  });
+
+  /// Used by the Library tab: Home has its own bottom tab, so leave it out here.
+  final bool hideHomeTab;
+
+  /// Used by the Search tab: open with the search box ready, and keep it open.
+  final bool searchMode;
 
   /// The initial tab type to show. Can also be provided as an argument in a named route
   final ContentType? initialTab;
@@ -75,9 +89,11 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
     setState(() {
       textEditingController.clear();
       searchQuery = null;
-      isSearching = false;
+      isSearching = widget.searchMode;
     });
   }
+
+  bool _tabAllowed(ContentType tab) => !(widget.hideHomeTab && tab == ContentType.home);
 
   void _tabIndexCallback() {
     // We have to rebuild, otherwise the Action Buttons
@@ -95,12 +111,13 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
       final tabs = ref
           .watch(finampSettingsProvider.tabOrder)
           .where((x) => x.isTab)
-          .where((e) => ref.watch(finampSettingsProvider.select((value) => value.value?.showTabs[e])) ?? false);
+          .where((e) => ref.watch(finampSettingsProvider.select((value) => value.value?.showTabs[e])) ?? false)
+          .where(_tabAllowed);
 
       _tabController = TabController(
         length: tabs.length,
         vsync: this,
-        initialIndex: widget.initialTab == null ? 0 : tabs.toList().indexOf(widget.initialTab!),
+        initialIndex: widget.initialTab == null ? 0 : max(0, tabs.toList().indexOf(widget.initialTab!)),
       );
     }
 
@@ -110,6 +127,7 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
   @override
   void initState() {
     super.initState();
+    isSearching = widget.searchMode;
   }
 
   @override
@@ -206,7 +224,8 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
           ]
         : ref
               .watch(finampSettingsProvider.tabOrder)
-              .where((e) => ref.watch(finampSettingsProvider.showTabs(e)) ?? false);
+              .where((e) => ref.watch(finampSettingsProvider.showTabs(e)) ?? false)
+              .where(_tabAllowed);
 
     if (sortedTabs.length != _tabController?.length) {
       _musicScreenLogger.info(
@@ -216,7 +235,7 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
     }
 
     if (sortedTabs.isEmpty) {
-      FinampSetters.setShowTabs(ContentType.home, true);
+      FinampSetters.setShowTabs(widget.hideHomeTab ? ContentType.albums : ContentType.home, true);
       // This widget should rebuild with an enabled tab on the next frame, just return empty for now.
       return SizedBox.shrink();
     }
@@ -227,7 +246,7 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
     ref.watch(finampSettingsProvider.showQuickActionsBanner);
 
     return PopScope(
-      canPop: !isSearching,
+      canPop: !isSearching || (widget.searchMode && (searchQuery ?? "").isEmpty),
       onPopInvokedWithResult: (popped, result) {
         if (isSearching) {
           _stopSearching();
@@ -261,8 +280,8 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
           isSearching: isSearching,
         ),
         bottomNavigationBar: NowPlayingBar(),
-        drawerEnableOpenDragGesture: widget.showHeader,
-        drawer: widget.showHeader ? const MusicScreenDrawer() : null,
+        drawerEnableOpenDragGesture: widget.showHeader && !widget.searchMode,
+        drawer: widget.showHeader && !widget.searchMode ? const MusicScreenDrawer() : null,
         floatingActionButton: Padding(
           padding: EdgeInsets.only(right: ref.watch(finampSettingsProvider.showFastScroller) ? 24.0 : 8.0),
           child: getFloatingActionButton(sortedTabs.toList()),
