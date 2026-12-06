@@ -288,8 +288,8 @@ class DefaultSettings {
   static const lastUsedPlaybackActionRowPageForQueueMenu = PlaybackActionRowPage.moveWithinQueue;
   static const useSystemAccentColor = false;
   static const useMonochromeIcon = false;
-  static const radioMode = RadioMode.similar;
-  static const radioEnabled = false;
+  static const radioMode = RadioMode.continuous; // Resonance: Keep playing rolls on from the last song
+  static const radioEnabled = true; // Resonance: Keep playing is on by default
   static const duckOnAudioInterruption = true;
   static const forceAudioOffloadingOnAndroid = false;
   static const verboseLogging = false;

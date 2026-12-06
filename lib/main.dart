@@ -41,6 +41,7 @@ import 'package:resonance/services/client_certificate_installer.dart';
 import 'package:resonance/services/current_album_image_provider.dart';
 import 'package:resonance/services/data_source_service.dart';
 import 'package:resonance/services/dbus_manager.dart';
+import 'package:resonance/services/resonance_gateway.dart';
 import 'package:resonance/services/discord_rpc.dart';
 import 'package:resonance/services/downloads_service.dart';
 import 'package:resonance/services/downloads_service_backend.dart';
@@ -245,6 +246,7 @@ Future<void> _setupEdgeToEdgeOverlayStyle() async {
 
 Future<void> _setupJellyfinApiData() async {
   GetIt.instance.registerSingleton(JellyfinApiHelper());
+  GetIt.instance.registerSingleton(ResonanceGateway());
 }
 
 void _setupOfflineListenLogHelper() {

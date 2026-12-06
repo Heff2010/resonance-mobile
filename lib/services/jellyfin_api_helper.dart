@@ -28,6 +28,7 @@ import 'downloads_service_backend.dart';
 import 'finamp_settings_helper.dart';
 import 'finamp_user_helper.dart';
 import 'jellyfin_api.dart' as jellyfin_api;
+import 'resonance_gateway.dart';
 
 class JellyfinApiHelper {
   JellyfinApiHelper()
@@ -812,8 +813,19 @@ class JellyfinApiHelper {
   }
 
   /// Starts an instant mix using the data from the item provided.
+  ///
+  /// For a single song this asks the Resonance plugin for a Mix first, and
+  /// falls back to Jellyfin's own Instant Mix if the plugin is missing or
+  /// can't mix that song (for example, it isn't analyzed yet).
   Future<List<BaseItemDto>?> getInstantMix(BaseItemDto parentItem, {int? limit}) async {
     assert(_verifyCallable());
+    if (BaseItemDtoType.fromItem(parentItem) == BaseItemDtoType.track) {
+      final resonanceMix = await _getResonanceMix(
+        parentItem.id,
+        limit ?? FinampSettingsHelper.finampSettings.trackShuffleItemCount,
+      );
+      if (resonanceMix != null && resonanceMix.isNotEmpty) return resonanceMix;
+    }
     var response = await jellyfinApi.getInstantMix(
       id: parentItem.id,
       userId: _finampUserHelper.currentUser!.id,
@@ -821,6 +833,37 @@ class JellyfinApiHelper {
     );
 
     return (QueryResult_BaseItemDto.fromJson(response as Map<String, dynamic>).items);
+  }
+
+  bool _toldAboutMissingPlugin = false;
+
+  Future<List<BaseItemDto>?> _getResonanceMix(BaseItemId seedId, int limit) async {
+    if (!GetIt.instance.isRegistered<ResonanceGateway>()) return null;
+    final gateway = GetIt.instance<ResonanceGateway>();
+    if (gateway.recentlyMissing) return null;
+    try {
+      final songs = await gateway.mix(seedId.raw, count: limit);
+      return await getItemsInOrder(songs.map((song) => BaseItemId(song.id)).toList());
+    } on ResonanceException catch (e) {
+      _jellyfinApiHelperLogger.info("Resonance Mix unavailable, using Jellyfin's Instant Mix: $e");
+      if (e.pluginMissing && !_toldAboutMissingPlugin) {
+        _toldAboutMissingPlugin = true;
+        GlobalSnackbar.message(
+          (_) =>
+              "The Resonance plugin isn't on this server, so this uses Jellyfin's own mix. Install the plugin for Resonance Mixes.",
+        );
+      }
+      return null;
+    }
+  }
+
+  /// Loads full items for [ids] and returns them in the same order, dropping
+  /// any the user can't see.
+  Future<List<BaseItemDto>> getItemsInOrder(List<BaseItemId> ids) async {
+    if (ids.isEmpty) return [];
+    final items = await getItems(itemIds: ids) ?? [];
+    final byId = {for (final item in items) item.id: item};
+    return ids.map((id) => byId[id]).nonNulls.toList();
   }
 
   /// Get's similar albums based off a source album.
